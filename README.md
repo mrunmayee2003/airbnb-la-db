@@ -1,9 +1,9 @@
 # Inside Airbnb Los Angeles: DSCI 551 Fall 2026 Course Project
 
-Team: Mrunmayee Khilare · Priya Chakka · Isabella Linarez
+Team: Mrunmayee Khilare; Priya Chakka; Isabella Linarez
 
 A MySQL database built from the Inside Airbnb Los Angeles snapshot (2026-09-14), with a
-reproducible Python load pipeline, a 7-question query workload, four physical-design
+reproducible Python load pipeline, a workload of 10 queries (Q1–Q7 plus Q4b, Q6b, Q7b) and one update, four physical-design
 experiments (P1–P4) measured with EXPLAIN / EXPLAIN ANALYZE, a modest MongoDB
 listing-document comparison, and a simple Streamlit app that runs live queries.
 
