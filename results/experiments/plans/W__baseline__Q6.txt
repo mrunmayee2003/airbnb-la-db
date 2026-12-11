@@ -17,23 +17,23 @@ LIMIT %(limit)s
     -> Sort: reviews_12m DESC, limit input to 25 row(s) per chunk
         -> Table scan on <temporary>
             -> Aggregate using temporary table
-                -> Nested loop inner join  (cost=380126 rows=228680)
-                    -> Nested loop inner join  (cost=300088 rows=228680)
-                        -> Filter: ((r.review_date >= <cache>(('2026-09-14' - interval 12 month))) and (r.review_date < DATE'2026-09-14'))  (cost=220050 rows=228680)
-                            -> Table scan on r  (cost=220050 rows=2.06e+6)
+                -> Nested loop inner join  (cost=360334 rows=216312)
+                    -> Nested loop inner join  (cost=284625 rows=216312)
+                        -> Filter: ((r.review_date >= <cache>(('2026-09-14' - interval 12 month))) and (r.review_date < DATE'2026-09-14'))  (cost=208916 rows=216312)
+                            -> Table scan on r  (cost=208916 rows=1.95e+6)
                         -> Single-row index lookup on l using PRIMARY (listing_id = r.listing_id)  (cost=0.25 rows=1)
                     -> Single-row index lookup on n using PRIMARY (neighbourhood_id = l.neighbourhood_id)  (cost=0.25 rows=1)
 
 
 -- EXPLAIN ANALYZE (last run)
--> Limit: 25 row(s)  (actual time=786..786 rows=25 loops=1)
-    -> Sort: reviews_12m DESC, limit input to 25 row(s) per chunk  (actual time=786..786 rows=25 loops=1)
-        -> Table scan on <temporary>  (actual time=783..785 rows=24494 loops=1)
-            -> Aggregate using temporary table  (actual time=783..783 rows=24494 loops=1)
-                -> Nested loop inner join  (cost=380126 rows=228680) (actual time=181..644 rows=391721 loops=1)
-                    -> Nested loop inner join  (cost=300088 rows=228680) (actual time=181..484 rows=391721 loops=1)
-                        -> Filter: ((r.review_date >= <cache>(('2026-09-14' - interval 12 month))) and (r.review_date < DATE'2026-09-14'))  (cost=220050 rows=228680) (actual time=181..236 rows=391721 loops=1)
-                            -> Table scan on r  (cost=220050 rows=2.06e+6) (actual time=0.778..192 rows=1.89e+6 loops=1)
-                        -> Single-row index lookup on l using PRIMARY (listing_id = r.listing_id)  (cost=0.25 rows=1) (actual time=542e-6..557e-6 rows=1 loops=391721)
-                    -> Single-row index lookup on n using PRIMARY (neighbourhood_id = l.neighbourhood_id)  (cost=0.25 rows=1) (actual time=319e-6..335e-6 rows=1 loops=391721)
+-> Limit: 25 row(s)  (actual time=766..766 rows=25 loops=1)
+    -> Sort: reviews_12m DESC, limit input to 25 row(s) per chunk  (actual time=766..766 rows=25 loops=1)
+        -> Table scan on <temporary>  (actual time=763..765 rows=24494 loops=1)
+            -> Aggregate using temporary table  (actual time=763..763 rows=24494 loops=1)
+                -> Nested loop inner join  (cost=360334 rows=216312) (actual time=175..633 rows=391721 loops=1)
+                    -> Nested loop inner join  (cost=284625 rows=216312) (actual time=175..474 rows=391721 loops=1)
+                        -> Filter: ((r.review_date >= <cache>(('2026-09-14' - interval 12 month))) and (r.review_date < DATE'2026-09-14'))  (cost=208916 rows=216312) (actual time=175..229 rows=391721 loops=1)
+                            -> Table scan on r  (cost=208916 rows=1.95e+6) (actual time=0.601..186 rows=1.89e+6 loops=1)
+                        -> Single-row index lookup on l using PRIMARY (listing_id = r.listing_id)  (cost=0.25 rows=1) (actual time=534e-6..551e-6 rows=1 loops=391721)
+                    -> Single-row index lookup on n using PRIMARY (neighbourhood_id = l.neighbourhood_id)  (cost=0.25 rows=1) (actual time=318e-6..333e-6 rows=1 loops=391721)
 

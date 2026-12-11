@@ -10,27 +10,27 @@ WHERE c.cal_date = %(date)s
 GROUP BY n.name
 
 -- EXPLAIN FORMAT=TREE (estimated)
--> Group aggregate: count(0)  (cost=2e+6 rows=151e-6)
-    -> Inner hash join (c.listing_id = l.listing_id)  (cost=2e+6 rows=151e-6)
-        -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=11287 rows=3.65)
-            -> Table scan on c  (cost=11287 rows=15.6e+6)
+-> Group aggregate: count(0)  (cost=1.86e+6 rows=113e-6)
+    -> Inner hash join (c.listing_id = l.listing_id)  (cost=1.86e+6 rows=113e-6)
+        -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=12304 rows=3.35)
+            -> Table scan on c  (cost=12304 rows=15e+6)
         -> Hash
-            -> Inner hash join (l.neighbourhood_id = n.neighbourhood_id)  (cost=4884 rows=177)
-                -> Table scan on l  (cost=122 rows=47526)
+            -> Inner hash join (l.neighbourhood_id = n.neighbourhood_id)  (cost=4471 rows=151)
+                -> Table scan on l  (cost=119 rows=43396)
                 -> Hash
                     -> Filter: (n.`name` = 'Venice')  (cost=27.2 rows=1)
                         -> Table scan on n  (cost=27.2 rows=270)
 
 
 -- EXPLAIN ANALYZE (last run)
--> Group aggregate: count(0)  (cost=2e+6 rows=151e-6) (actual time=1863..1863 rows=1 loops=1)
-    -> Inner hash join (c.listing_id = l.listing_id)  (cost=2e+6 rows=151e-6) (actual time=14.8..1862 rows=930 loops=1)
-        -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=11287 rows=3.65) (actual time=1.16..1846 rows=31013 loops=1)
-            -> Table scan on c  (cost=11287 rows=15.6e+6) (actual time=1.1..1467 rows=16e+6 loops=1)
+-> Group aggregate: count(0)  (cost=1.86e+6 rows=113e-6) (actual time=1538..1538 rows=1 loops=1)
+    -> Inner hash join (c.listing_id = l.listing_id)  (cost=1.86e+6 rows=113e-6) (actual time=5.7..1538 rows=930 loops=1)
+        -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=12304 rows=3.35) (actual time=0.524..1531 rows=31013 loops=1)
+            -> Table scan on c  (cost=12304 rows=15e+6) (actual time=0.5..1211 rows=16e+6 loops=1)
         -> Hash
-            -> Inner hash join (l.neighbourhood_id = n.neighbourhood_id)  (cost=4884 rows=177) (actual time=1.46..13.2 rows=1491 loops=1)
-                -> Table scan on l  (cost=122 rows=47526) (actual time=1.36..11.4 rows=43781 loops=1)
+            -> Inner hash join (l.neighbourhood_id = n.neighbourhood_id)  (cost=4471 rows=151) (actual time=0.314..4.97 rows=1491 loops=1)
+                -> Table scan on l  (cost=119 rows=43396) (actual time=0.277..3.99 rows=43781 loops=1)
                 -> Hash
-                    -> Filter: (n.`name` = 'Venice')  (cost=27.2 rows=1) (actual time=0.0892..0.0951 rows=1 loops=1)
-                        -> Table scan on n  (cost=27.2 rows=270) (actual time=0.0343..0.081 rows=270 loops=1)
+                    -> Filter: (n.`name` = 'Venice')  (cost=27.2 rows=1) (actual time=0.0325..0.0353 rows=1 loops=1)
+                        -> Table scan on n  (cost=27.2 rows=270) (actual time=0.00637..0.0289 rows=270 loops=1)
 

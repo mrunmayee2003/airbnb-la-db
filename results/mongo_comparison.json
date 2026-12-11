@@ -2,7 +2,7 @@
   "1_listing_detail": {
     "listing_id": 42409434,
     "mysql": {
-      "median_ms": 6.604,
+      "median_ms": 3.797,
       "round_trips": 3,
       "rows": {
         "listing": 1,
@@ -11,7 +11,7 @@
       }
     },
     "mongo": {
-      "median_ms": 0.74,
+      "median_ms": 0.363,
       "round_trips": 1,
       "amenities": 37,
       "embedded_reviews": 20,
@@ -30,11 +30,11 @@
       "min_score": "4.8"
     },
     "mysql": {
-      "median_ms": 2.364,
+      "median_ms": 1.911,
       "rows": 19
     },
     "mongo": {
-      "median_ms": 3.86,
+      "median_ms": 5.356,
       "rows": 19,
       "plan": {
         "winning_plan": "SORT > FETCH > IXSCAN[neighbourhood.name_1]",
@@ -47,11 +47,11 @@
   },
   "3_avg_price_by_neighbourhood": {
     "mysql": {
-      "median_ms": 25.134,
+      "median_ms": 21.931,
       "groups": 263
     },
     "mongo": {
-      "median_ms": 15.479,
+      "median_ms": 14.66,
       "groups": 263,
       "pipeline": [
         {

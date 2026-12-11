@@ -20,11 +20,11 @@ LIMIT %(limit)s
 
 
 -- EXPLAIN ANALYZE (last run)
--> Limit: 50 row(s)  (actual time=5.18..5.18 rows=50 loops=1)
-    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=5.18..5.18 rows=50 loops=1)
-        -> Stream results  (cost=2846 rows=2105) (actual time=0.0298..4.89 rows=2477 loops=1)
-            -> Nested loop inner join  (cost=2846 rows=2105) (actual time=0.0292..4.44 rows=2477 loops=1)
-                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '10')  (cost=636 rows=6316) (actual time=0.0278..0.468 rows=6316 loops=1)
-                -> Filter: (l.review_score >= 4.80)  (cost=0.25 rows=0.333) (actual time=556e-6..573e-6 rows=0.392 loops=6316)
-                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=465e-6..480e-6 rows=1 loops=6316)
+-> Limit: 50 row(s)  (actual time=4.88..4.88 rows=50 loops=1)
+    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=4.88..4.88 rows=50 loops=1)
+        -> Stream results  (cost=2846 rows=2105) (actual time=0.0315..4.61 rows=2477 loops=1)
+            -> Nested loop inner join  (cost=2846 rows=2105) (actual time=0.0305..4.17 rows=2477 loops=1)
+                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '10')  (cost=636 rows=6316) (actual time=0.0287..0.453 rows=6316 loops=1)
+                -> Filter: (l.review_score >= 4.80)  (cost=0.25 rows=0.333) (actual time=520e-6..536e-6 rows=0.392 loops=6316)
+                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=435e-6..449e-6 rows=1 loops=6316)
 

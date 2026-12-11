@@ -18,9 +18,9 @@ GROUP BY n.name
 
 
 -- EXPLAIN ANALYZE (last run)
--> Group aggregate: count(0)  (cost=706 rows=1) (actual time=1.41..1.41 rows=1 loops=1)
-    -> Nested loop inner join  (cost=672 rows=149) (actual time=0.0132..1.4 rows=930 loops=1)
-        -> Covering index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=150 rows=1491) (actual time=0.0119..0.121 rows=1491 loops=1)
-        -> Filter: (c.available = 1)  (cost=0.25 rows=0.1) (actual time=767e-6..794e-6 rows=0.624 loops=1491)
-            -> Single-row index lookup on c using PRIMARY (listing_id = l.listing_id, cal_date = DATE'2027-01-12')  (cost=0.25 rows=1) (actual time=692e-6..708e-6 rows=1 loops=1491)
+-> Group aggregate: count(0)  (cost=706 rows=1) (actual time=1.45..1.45 rows=1 loops=1)
+    -> Nested loop inner join  (cost=672 rows=149) (actual time=0.0124..1.43 rows=930 loops=1)
+        -> Covering index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=150 rows=1491) (actual time=0.011..0.116 rows=1491 loops=1)
+        -> Filter: (c.available = 1)  (cost=0.25 rows=0.1) (actual time=793e-6..820e-6 rows=0.624 loops=1491)
+            -> Single-row index lookup on c using PRIMARY (listing_id = l.listing_id, cal_date = DATE'2027-01-12')  (cost=0.25 rows=1) (actual time=718e-6..733e-6 rows=1 loops=1491)
 

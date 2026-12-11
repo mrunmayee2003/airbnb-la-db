@@ -12,6 +12,6 @@ ORDER BY cal_date
 
 
 -- EXPLAIN ANALYZE (last run)
--> Filter: ((calendar.listing_id = 2708) and (calendar.cal_date between '2026-09-14' and '2026-12-12'))  (cost=18.1 rows=89) (actual time=0.00733..0.0177 rows=89 loops=1)
-    -> Index range scan on calendar using PRIMARY over (listing_id = 2708 AND '2026-09-14' <= cal_date <= '2026-12-12')  (cost=18.1 rows=89) (actual time=0.00704..0.00962 rows=89 loops=1)
+-> Filter: ((calendar.listing_id = 2708) and (calendar.cal_date between '2026-09-14' and '2026-12-12'))  (cost=18.1 rows=89) (actual time=0.00788..0.0182 rows=89 loops=1)
+    -> Index range scan on calendar using PRIMARY over (listing_id = 2708 AND '2026-09-14' <= cal_date <= '2026-12-12')  (cost=18.1 rows=89) (actual time=0.00767..0.0101 rows=89 loops=1)
 

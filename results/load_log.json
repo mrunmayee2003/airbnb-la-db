@@ -19,7 +19,7 @@
       "expected": 43781,
       "loaded": 43781,
       "warnings": 0,
-      "seconds": 0.2,
+      "seconds": 0.3,
       "status": "OK"
     },
     "amenity": {
@@ -33,21 +33,21 @@
       "expected": 1687885,
       "loaded": 1687885,
       "warnings": 0,
-      "seconds": 4.6,
+      "seconds": 4.9,
       "status": "OK"
     },
     "calendar": {
       "expected": 15980081,
       "loaded": 15980081,
       "warnings": 0,
-      "seconds": 31.0,
+      "seconds": 32.9,
       "status": "OK"
     },
     "review": {
       "expected": 1890200,
       "loaded": 1890200,
       "warnings": 0,
-      "seconds": 13.7,
+      "seconds": 15.8,
       "status": "OK"
     }
   },
@@ -62,37 +62,37 @@
   "table_sizes": [
     {
       "table": "review",
-      "est_rows": 2013998,
+      "est_rows": 1942247,
       "data_mb": 886.9,
       "index_mb": 53.6
     },
     {
       "table": "calendar",
-      "est_rows": 16031408,
+      "est_rows": 15408224,
       "data_mb": 694.0,
       "index_mb": 0.0
     },
     {
       "table": "listing_amenity",
-      "est_rows": 1748659,
+      "est_rows": 2166105,
       "data_mb": 94.7,
       "index_mb": 50.6
     },
     {
       "table": "listing",
-      "est_rows": 47526,
+      "est_rows": 43396,
       "data_mb": 6.5,
       "index_mb": 4.0
     },
     {
       "table": "amenity",
-      "est_rows": 9690,
+      "est_rows": 9036,
       "data_mb": 1.5,
       "index_mb": 1.5
     },
     {
       "table": "host",
-      "est_rows": 21505,
+      "est_rows": 22674,
       "data_mb": 1.5,
       "index_mb": 0.0
     },

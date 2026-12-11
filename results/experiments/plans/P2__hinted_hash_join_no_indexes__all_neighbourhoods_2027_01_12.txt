@@ -13,26 +13,26 @@ ORDER BY listings_marked_available DESC
 -> Sort: listings_marked_available DESC
     -> Table scan on <temporary>
         -> Aggregate using temporary table
-            -> Inner hash join (n.neighbourhood_id = l.neighbourhood_id)  (cost=749e+6 rows=156361)
-                -> Table scan on n  (cost=23.2e-6 rows=270)
+            -> Inner hash join (n.neighbourhood_id = l.neighbourhood_id)  (cost=657e+6 rows=150148)
+                -> Table scan on n  (cost=23.3e-6 rows=270)
                 -> Hash
-                    -> Inner hash join (l.listing_id = c.listing_id)  (cost=745e+6 rows=156361)
-                        -> Table scan on l  (cost=0.00544 rows=47526)
+                    -> Inner hash join (l.listing_id = c.listing_id)  (cost=653e+6 rows=150148)
+                        -> Table scan on l  (cost=0.00547 rows=43396)
                         -> Hash
-                            -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=1.57e+6 rows=156361)
-                                -> Table scan on c  (cost=1.57e+6 rows=15.6e+6)
+                            -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=1.51e+6 rows=150148)
+                                -> Table scan on c  (cost=1.51e+6 rows=15e+6)
 
 
 -- EXPLAIN ANALYZE (last run)
--> Sort: listings_marked_available DESC  (actual time=1901..1901 rows=263 loops=1)
-    -> Table scan on <temporary>  (actual time=1901..1901 rows=263 loops=1)
-        -> Aggregate using temporary table  (actual time=1901..1901 rows=263 loops=1)
-            -> Inner hash join (n.neighbourhood_id = l.neighbourhood_id)  (cost=749e+6 rows=156361) (actual time=1885..1897 rows=31013 loops=1)
-                -> Table scan on n  (cost=23.2e-6 rows=270) (actual time=0.0181..0.0455 rows=270 loops=1)
+-> Sort: listings_marked_available DESC  (actual time=1584..1584 rows=263 loops=1)
+    -> Table scan on <temporary>  (actual time=1584..1584 rows=263 loops=1)
+        -> Aggregate using temporary table  (actual time=1584..1584 rows=263 loops=1)
+            -> Inner hash join (n.neighbourhood_id = l.neighbourhood_id)  (cost=657e+6 rows=150148) (actual time=1568..1580 rows=31013 loops=1)
+                -> Table scan on n  (cost=23.3e-6 rows=270) (actual time=0.00592..0.0299 rows=270 loops=1)
                 -> Hash
-                    -> Inner hash join (l.listing_id = c.listing_id)  (cost=745e+6 rows=156361) (actual time=1860..1872 rows=31013 loops=1)
-                        -> Table scan on l  (cost=0.00544 rows=47526) (actual time=0.323..4.09 rows=43781 loops=1)
+                    -> Inner hash join (l.listing_id = c.listing_id)  (cost=653e+6 rows=150148) (actual time=1545..1556 rows=31013 loops=1)
+                        -> Table scan on l  (cost=0.00547 rows=43396) (actual time=0.257..3.63 rows=43781 loops=1)
                         -> Hash
-                            -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=1.57e+6 rows=156361) (actual time=0.59..1852 rows=31013 loops=1)
-                                -> Table scan on c  (cost=1.57e+6 rows=15.6e+6) (actual time=0.565..1459 rows=16e+6 loops=1)
+                            -> Filter: ((c.available = 1) and (c.cal_date = DATE'2027-01-12'))  (cost=1.51e+6 rows=150148) (actual time=0.507..1540 rows=31013 loops=1)
+                                -> Table scan on c  (cost=1.51e+6 rows=15e+6) (actual time=0.482..1216 rows=16e+6 loops=1)
 

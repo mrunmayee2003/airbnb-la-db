@@ -19,7 +19,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1610742.82,
+        "query_cost": 1561472.32,
         "tables": [
           {
             "table_name": "calendar",
@@ -27,8 +27,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 15996354,
-            "rows_produced_per_join": 143967,
+            "rows_examined_per_scan": 15503649,
+            "rows_produced_per_join": 139532,
             "filtered": "0.90",
             "using_index": null,
             "attached_condition": "((`airbnb_la`.`calendar`.`cal_date` = DATE'2026-10-15') and (`airbnb_la`.`calendar`.`available` = 1) and (`airbnb_la`.`calendar`.`price` is not null))"
@@ -37,12 +37,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6)\n        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.61e+6 rows=16e+6)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6)\n        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.56e+6 rows=15.5e+6)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 1642.0,
-          "analyze_wall_ms": 1642.31,
+          "analyze_ms": 1620.0,
+          "analyze_wall_ms": 1620.52,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -61,12 +61,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 1320.23
+          "exec_ms": 1306.83
         },
         {
           "run": 2,
-          "analyze_ms": 1892.0,
-          "analyze_wall_ms": 1893.06,
+          "analyze_ms": 1759.0,
+          "analyze_wall_ms": 1760.04,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -85,12 +85,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 1451.15
+          "exec_ms": 1347.23
         },
         {
           "run": 3,
-          "analyze_ms": 1831.0,
-          "analyze_wall_ms": 1831.48,
+          "analyze_ms": 1618.0,
+          "analyze_wall_ms": 1618.44,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -109,12 +109,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 1355.82
+          "exec_ms": 1296.16
         },
         {
           "run": 4,
-          "analyze_ms": 1684.0,
-          "analyze_wall_ms": 1684.56,
+          "analyze_ms": 1615.0,
+          "analyze_wall_ms": 1615.73,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -133,12 +133,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 1434.8
+          "exec_ms": 1314.48
         },
         {
           "run": 5,
-          "analyze_ms": 1649.0,
-          "analyze_wall_ms": 1649.44,
+          "analyze_ms": 1612.0,
+          "analyze_wall_ms": 1612.57,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -157,14 +157,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 1586.84
+          "exec_ms": 1303.69
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=1649..1649 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6) (actual time=1649..1649 rows=100 loops=1)\n        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.61e+6 rows=16e+6) (actual time=0.435..1646 rows=25185 loops=1)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6) (actual time=0.433..1346 rows=16e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=1612..1612 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6) (actual time=1612..1612 rows=100 loops=1)\n        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.56e+6 rows=15.5e+6) (actual time=0.434..1610 rows=25185 loops=1)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6) (actual time=0.432..1318 rows=16e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 1642.0,
-        "median_ms": 1757.5,
-        "median_exec_ms": 1442.975,
+        "run1_ms": 1620.0,
+        "median_ms": 1616.5,
+        "median_exec_ms": 1309.085,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 0.0,
@@ -194,7 +194,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1610742.82,
+        "query_cost": 1561472.32,
         "tables": [
           {
             "table_name": "calendar",
@@ -202,8 +202,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 15996354,
-            "rows_produced_per_join": 159947,
+            "rows_examined_per_scan": 15503649,
+            "rows_produced_per_join": 155020,
             "filtered": "1.00",
             "using_index": null,
             "attached_condition": "((`airbnb_la`.`calendar`.`available` = 1) and (`airbnb_la`.`calendar`.`price` is not null) and (`airbnb_la`.`calendar`.`cal_date` between '2026-10-15' and '2026-10-21'))"
@@ -212,12 +212,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.61e+6 rows=16e+6)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.56e+6 rows=15.5e+6)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 3082.0,
-          "analyze_wall_ms": 3085.57,
+          "analyze_ms": 2833.0,
+          "analyze_wall_ms": 2834.37,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -236,12 +236,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 3010.18
+          "exec_ms": 2138.73
         },
         {
           "run": 2,
-          "analyze_ms": 2695.0,
-          "analyze_wall_ms": 2695.77,
+          "analyze_ms": 2453.0,
+          "analyze_wall_ms": 2453.7,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -260,12 +260,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2148.36
+          "exec_ms": 2248.29
         },
         {
           "run": 3,
-          "analyze_ms": 2929.0,
-          "analyze_wall_ms": 2933.9,
+          "analyze_ms": 3035.0,
+          "analyze_wall_ms": 3038.92,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -284,12 +284,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2287.74
+          "exec_ms": 2410.61
         },
         {
           "run": 4,
-          "analyze_ms": 2371.0,
-          "analyze_wall_ms": 2371.33,
+          "analyze_ms": 2783.0,
+          "analyze_wall_ms": 2786.32,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -308,12 +308,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2391.5
+          "exec_ms": 2213.04
         },
         {
           "run": 5,
-          "analyze_ms": 3076.0,
-          "analyze_wall_ms": 3077.12,
+          "analyze_ms": 2657.0,
+          "analyze_wall_ms": 2661.55,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -332,14 +332,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2190.69
+          "exec_ms": 2229.8
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=3076..3076 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6) (actual time=3076..3076 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.61e+6 rows=16e+6) (actual time=0.526..3061 rows=178541 loops=1)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6) (actual time=0.523..1835 rows=16e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=2657..2657 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6) (actual time=2657..2657 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.56e+6 rows=15.5e+6) (actual time=0.448..2642 rows=178541 loops=1)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6) (actual time=0.444..1522 rows=16e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 3082.0,
-        "median_ms": 2812.0,
-        "median_exec_ms": 2239.215,
+        "run1_ms": 2833.0,
+        "median_ms": 2720.0,
+        "median_exec_ms": 2239.045,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 0.0,
@@ -369,7 +369,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1610742.82,
+        "query_cost": 1561472.32,
         "tables": [
           {
             "table_name": "calendar",
@@ -377,8 +377,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 15996354,
-            "rows_produced_per_join": 159947,
+            "rows_examined_per_scan": 15503649,
+            "rows_produced_per_join": 155020,
             "filtered": "1.00",
             "using_index": null,
             "attached_condition": "((`airbnb_la`.`calendar`.`available` = 1) and (`airbnb_la`.`calendar`.`price` is not null) and (`airbnb_la`.`calendar`.`cal_date` between '2026-10-15' and '2026-11-13'))"
@@ -387,12 +387,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.61e+6 rows=16e+6)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.56e+6 rows=15.5e+6)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 2412.0,
-          "analyze_wall_ms": 2412.8,
+          "analyze_ms": 2499.0,
+          "analyze_wall_ms": 2499.16,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -411,12 +411,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2192.21
+          "exec_ms": 2144.08
         },
         {
           "run": 2,
-          "analyze_ms": 2499.0,
-          "analyze_wall_ms": 2500.0,
+          "analyze_ms": 2487.0,
+          "analyze_wall_ms": 2488.58,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -435,12 +435,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2469.85
+          "exec_ms": 2898.67
         },
         {
           "run": 3,
-          "analyze_ms": 3144.0,
-          "analyze_wall_ms": 3149.68,
+          "analyze_ms": 2450.0,
+          "analyze_wall_ms": 2450.68,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -459,12 +459,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2345.62
+          "exec_ms": 2143.1
         },
         {
           "run": 4,
-          "analyze_ms": 2402.0,
-          "analyze_wall_ms": 2402.32,
+          "analyze_ms": 2748.0,
+          "analyze_wall_ms": 2750.39,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -481,14 +481,14 @@
           "Sort_range": 0,
           "Sort_rows": 100,
           "Sort_scan": 1,
-          "bp_read_requests": 41021,
+          "bp_read_requests": 41425,
           "bp_disk_reads": 0,
-          "exec_ms": 2189.22
+          "exec_ms": 2253.47
         },
         {
           "run": 5,
-          "analyze_ms": 2631.0,
-          "analyze_wall_ms": 2631.66,
+          "analyze_ms": 2424.0,
+          "analyze_wall_ms": 2424.46,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -507,14 +507,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2306.29
+          "exec_ms": 2216.37
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=2631..2631 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6) (actual time=2631..2631 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.61e+6 rows=16e+6) (actual time=0.567..2580 rows=813452 loops=1)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6) (actual time=0.562..1537 rows=16e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=2424..2424 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6) (actual time=2424..2424 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.56e+6 rows=15.5e+6) (actual time=0.425..2375 rows=813452 loops=1)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6) (actual time=0.422..1368 rows=16e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 2412.0,
-        "median_ms": 2565.0,
-        "median_exec_ms": 2325.955,
+        "run1_ms": 2499.0,
+        "median_ms": 2468.5,
+        "median_exec_ms": 2234.92,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 0.0,
@@ -544,7 +544,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1610742.82,
+        "query_cost": 1561472.32,
         "tables": [
           {
             "table_name": "calendar",
@@ -552,8 +552,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 15996354,
-            "rows_produced_per_join": 159947,
+            "rows_examined_per_scan": 15503649,
+            "rows_produced_per_join": 155020,
             "filtered": "1.00",
             "using_index": null,
             "attached_condition": "((`airbnb_la`.`calendar`.`available` = 1) and (`airbnb_la`.`calendar`.`price` is not null) and (`airbnb_la`.`calendar`.`cal_date` between '2026-10-15' and '2027-01-12'))"
@@ -562,12 +562,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.61e+6 rows=16e+6)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.56e+6 rows=15.5e+6)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 2516.0,
-          "analyze_wall_ms": 2516.61,
+          "analyze_ms": 2789.0,
+          "analyze_wall_ms": 2789.32,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -586,12 +586,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 3373.92
+          "exec_ms": 2236.38
         },
         {
           "run": 2,
-          "analyze_ms": 3183.0,
-          "analyze_wall_ms": 3190.68,
+          "analyze_ms": 2682.0,
+          "analyze_wall_ms": 2686.46,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -610,12 +610,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2430.23
+          "exec_ms": 2797.55
         },
         {
           "run": 3,
-          "analyze_ms": 2531.0,
-          "analyze_wall_ms": 2531.98,
+          "analyze_ms": 3119.0,
+          "analyze_wall_ms": 3120.48,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -634,12 +634,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2256.91
+          "exec_ms": 2771.19
         },
         {
           "run": 4,
-          "analyze_ms": 2666.0,
-          "analyze_wall_ms": 2668.14,
+          "analyze_ms": 2591.0,
+          "analyze_wall_ms": 2594.01,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -658,12 +658,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 3172.59
+          "exec_ms": 2252.54
         },
         {
           "run": 5,
-          "analyze_ms": 3114.0,
-          "analyze_wall_ms": 3121.41,
+          "analyze_ms": 2518.0,
+          "analyze_wall_ms": 2518.97,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -682,14 +682,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 41021,
           "bp_disk_reads": 0,
-          "exec_ms": 2691.28
+          "exec_ms": 2232.4
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=3114..3114 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6) (actual time=3114..3114 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.61e+6 rows=16e+6) (actual time=0.914..2948 rows=2.55e+6 loops=1)\n            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6) (actual time=0.911..1756 rows=16e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=2518..2518 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6) (actual time=2518..2518 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.56e+6 rows=15.5e+6) (actual time=0.481..2373 rows=2.55e+6 loops=1)\n            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6) (actual time=0.478..1365 rows=16e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 2516.0,
-        "median_ms": 2890.0,
-        "median_exec_ms": 2560.755,
+        "run1_ms": 2789.0,
+        "median_ms": 2636.5,
+        "median_exec_ms": 2511.865,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 0.0,
@@ -715,7 +715,7 @@
           "xp_date": "cal_date"
         },
         "build_seconds": {
-          "xp_date": 7.62
+          "xp_date": 6.52
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -748,8 +748,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 44.8,
-          "analyze_wall_ms": 45.64,
+          "analyze_ms": 47.9,
+          "analyze_wall_ms": 48.46,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -766,14 +766,14 @@
           "Sort_range": 0,
           "Sort_rows": 100,
           "Sort_scan": 1,
-          "bp_read_requests": 175189,
+          "bp_read_requests": 175190,
           "bp_disk_reads": 0,
-          "exec_ms": 45.4
+          "exec_ms": 48.23
         },
         {
           "run": 2,
-          "analyze_ms": 45.0,
-          "analyze_wall_ms": 45.59,
+          "analyze_ms": 47.5,
+          "analyze_wall_ms": 47.98,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -792,12 +792,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 175189,
           "bp_disk_reads": 0,
-          "exec_ms": 45.33
+          "exec_ms": 49.3
         },
         {
           "run": 3,
-          "analyze_ms": 44.9,
-          "analyze_wall_ms": 45.48,
+          "analyze_ms": 49.3,
+          "analyze_wall_ms": 49.7,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -816,12 +816,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 175189,
           "bp_disk_reads": 0,
-          "exec_ms": 45.5
+          "exec_ms": 48.57
         },
         {
           "run": 4,
-          "analyze_ms": 45.0,
-          "analyze_wall_ms": 45.45,
+          "analyze_ms": 48.7,
+          "analyze_wall_ms": 49.22,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -840,12 +840,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 175189,
           "bp_disk_reads": 0,
-          "exec_ms": 45.38
+          "exec_ms": 47.8
         },
         {
           "run": 5,
-          "analyze_ms": 44.9,
-          "analyze_wall_ms": 45.46,
+          "analyze_ms": 48.1,
+          "analyze_wall_ms": 48.58,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -864,14 +864,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 175189,
           "bp_disk_reads": 0,
-          "exec_ms": 45.63
+          "exec_ms": 48.44
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=21294 rows=100) (actual time=44.9..44.9 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=21294 rows=82192) (actual time=44.9..44.9 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=21294 rows=82192) (actual time=7.18..43.4 rows=25185 loops=1)\n            -> Index lookup on calendar using xp_date (cal_date = DATE'2026-10-15')  (cost=21294 rows=82192) (actual time=7.18..42.2 rows=43781 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=21294 rows=100) (actual time=48.1..48.1 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=21294 rows=82192) (actual time=48.1..48.1 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=21294 rows=82192) (actual time=7.79..46.6 rows=25185 loops=1)\n            -> Index lookup on calendar using xp_date (cal_date = DATE'2026-10-15')  (cost=21294 rows=82192) (actual time=7.79..45.4 rows=43781 loops=1)\n",
       "summary": {
-        "run1_ms": 44.8,
-        "median_ms": 44.95,
-        "median_exec_ms": 45.44,
+        "run1_ms": 47.9,
+        "median_ms": 48.4,
+        "median_exec_ms": 48.505,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 43781.0,
@@ -897,7 +897,7 @@
           "xp_date": "cal_date"
         },
         "build_seconds": {
-          "xp_date": 7.62
+          "xp_date": 6.52
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -930,8 +930,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 406.0,
-          "analyze_wall_ms": 406.11,
+          "analyze_ms": 360.0,
+          "analyze_wall_ms": 360.56,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -950,12 +950,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1226199,
           "bp_disk_reads": 0,
-          "exec_ms": 363.47
+          "exec_ms": 353.85
         },
         {
           "run": 2,
-          "analyze_ms": 351.0,
-          "analyze_wall_ms": 351.2,
+          "analyze_ms": 422.0,
+          "analyze_wall_ms": 422.47,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -974,12 +974,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1226199,
           "bp_disk_reads": 0,
-          "exec_ms": 354.3
+          "exec_ms": 372.14
         },
         {
           "run": 3,
-          "analyze_ms": 355.0,
-          "analyze_wall_ms": 355.81,
+          "analyze_ms": 540.0,
+          "analyze_wall_ms": 541.2,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -998,12 +998,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1226199,
           "bp_disk_reads": 0,
-          "exec_ms": 343.36
+          "exec_ms": 349.29
         },
         {
           "run": 4,
-          "analyze_ms": 356.0,
-          "analyze_wall_ms": 356.08,
+          "analyze_ms": 383.0,
+          "analyze_wall_ms": 383.94,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1022,12 +1022,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1226199,
           "bp_disk_reads": 0,
-          "exec_ms": 362.59
+          "exec_ms": 371.59
         },
         {
           "run": 5,
-          "analyze_ms": 351.0,
-          "analyze_wall_ms": 351.69,
+          "analyze_ms": 408.0,
+          "analyze_wall_ms": 409.03,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1046,14 +1046,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 1226199,
           "bp_disk_reads": 0,
-          "exec_ms": 348.88
+          "exec_ms": 388.43
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=260295 rows=100) (actual time=351..351 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=260295 rows=578334) (actual time=351..351 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=260295 rows=578334) (actual time=8.06..340 rows=178541 loops=1)\n            -> Index range scan on calendar using xp_date over ('2026-10-15' <= cal_date <= '2026-10-21'), with index condition: (calendar.cal_date between '2026-10-15' and '2026-10-21')  (cost=260295 rows=578334) (actual time=8.06..332 rows=306467 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=260295 rows=100) (actual time=408..408 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=260295 rows=578334) (actual time=408..408 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=260295 rows=578334) (actual time=8.76..396 rows=178541 loops=1)\n            -> Index range scan on calendar using xp_date over ('2026-10-15' <= cal_date <= '2026-10-21'), with index condition: (calendar.cal_date between '2026-10-15' and '2026-10-21')  (cost=260295 rows=578334) (actual time=8.76..388 rows=306467 loops=1)\n",
       "summary": {
-        "run1_ms": 406.0,
-        "median_ms": 353.0,
-        "median_exec_ms": 351.59,
+        "run1_ms": 360.0,
+        "median_ms": 415.0,
+        "median_exec_ms": 371.865,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 306467.0,
@@ -1079,7 +1079,7 @@
           "xp_date": "cal_date"
         },
         "build_seconds": {
-          "xp_date": 7.62
+          "xp_date": 6.52
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -1112,8 +1112,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 1488.0,
-          "analyze_wall_ms": 1488.56,
+          "analyze_ms": 1582.0,
+          "analyze_wall_ms": 1582.5,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1132,12 +1132,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 5255076,
           "bp_disk_reads": 0,
-          "exec_ms": 1434.1
+          "exec_ms": 1615.67
         },
         {
           "run": 2,
-          "analyze_ms": 1818.0,
-          "analyze_wall_ms": 1818.43,
+          "analyze_ms": 1625.0,
+          "analyze_wall_ms": 1625.38,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1156,12 +1156,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 5255076,
           "bp_disk_reads": 0,
-          "exec_ms": 1563.88
+          "exec_ms": 1550.19
         },
         {
           "run": 3,
-          "analyze_ms": 1567.0,
-          "analyze_wall_ms": 1567.85,
+          "analyze_ms": 2015.0,
+          "analyze_wall_ms": 2018.16,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1180,12 +1180,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 5255076,
           "bp_disk_reads": 0,
-          "exec_ms": 1745.05
+          "exec_ms": 1991.54
         },
         {
           "run": 4,
-          "analyze_ms": 1674.0,
-          "analyze_wall_ms": 1676.14,
+          "analyze_ms": 2279.0,
+          "analyze_wall_ms": 2281.74,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1204,12 +1204,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 5255076,
           "bp_disk_reads": 0,
-          "exec_ms": 1466.98
+          "exec_ms": 1556.47
         },
         {
           "run": 5,
-          "analyze_ms": 2216.0,
-          "analyze_wall_ms": 2218.69,
+          "analyze_ms": 2259.0,
+          "analyze_wall_ms": 2267.43,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1228,14 +1228,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 5255076,
           "bp_disk_reads": 0,
-          "exec_ms": 1471.96
+          "exec_ms": 1768.97
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.16e+6 rows=100) (actual time=2216..2216 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.16e+6 rows=2.57e+6) (actual time=2216..2216 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=1.16e+6 rows=2.57e+6) (actual time=8.09..2149 rows=813452 loops=1)\n            -> Index range scan on calendar using xp_date over ('2026-10-15' <= cal_date <= '2026-11-13'), with index condition: (calendar.cal_date between '2026-10-15' and '2026-11-13')  (cost=1.16e+6 rows=2.57e+6) (actual time=8.09..2105 rows=1.31e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.16e+6 rows=100) (actual time=2259..2259 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.16e+6 rows=2.57e+6) (actual time=2259..2259 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=1.16e+6 rows=2.57e+6) (actual time=8.88..2197 rows=813452 loops=1)\n            -> Index range scan on calendar using xp_date over ('2026-10-15' <= cal_date <= '2026-11-13'), with index condition: (calendar.cal_date between '2026-10-15' and '2026-11-13')  (cost=1.16e+6 rows=2.57e+6) (actual time=8.87..2151 rows=1.31e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 1488.0,
-        "median_ms": 1746.0,
-        "median_exec_ms": 1517.92,
+        "run1_ms": 1582.0,
+        "median_ms": 2137.0,
+        "median_exec_ms": 1662.72,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 1313430.0,
@@ -1261,7 +1261,7 @@
           "xp_date": "cal_date"
         },
         "build_seconds": {
-          "xp_date": 7.62
+          "xp_date": 6.52
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -1270,7 +1270,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1603926.72,
+        "query_cost": 1547450.72,
         "tables": [
           {
             "table_name": "calendar",
@@ -1278,9 +1278,9 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 15928193,
+            "rows_examined_per_scan": 15363433,
             "rows_produced_per_join": 663710,
-            "filtered": "4.17",
+            "filtered": "4.32",
             "using_index": null,
             "attached_condition": "((`airbnb_la`.`calendar`.`available` = 1) and (`airbnb_la`.`calendar`.`price` is not null) and (`airbnb_la`.`calendar`.`cal_date` between '2026-10-15' and '2027-01-12'))"
           }
@@ -1288,12 +1288,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.6e+6 rows=15.9e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.6e+6 rows=15.9e+6)\n            -> Table scan on calendar  (cost=1.6e+6 rows=15.9e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.55e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.55e+6 rows=15.4e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.55e+6 rows=15.4e+6)\n            -> Table scan on calendar  (cost=1.55e+6 rows=15.4e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 2609.0,
-          "analyze_wall_ms": 2610.1,
+          "analyze_ms": 2734.0,
+          "analyze_wall_ms": 2734.68,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1312,12 +1312,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41042,
           "bp_disk_reads": 0,
-          "exec_ms": 2220.0
+          "exec_ms": 2365.91
         },
         {
           "run": 2,
-          "analyze_ms": 2499.0,
-          "analyze_wall_ms": 2499.7,
+          "analyze_ms": 2696.0,
+          "analyze_wall_ms": 2696.68,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1336,12 +1336,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41042,
           "bp_disk_reads": 0,
-          "exec_ms": 2355.3
+          "exec_ms": 2246.04
         },
         {
           "run": 3,
-          "analyze_ms": 4118.0,
-          "analyze_wall_ms": 4121.06,
+          "analyze_ms": 2483.0,
+          "analyze_wall_ms": 2484.1,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1360,12 +1360,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41042,
           "bp_disk_reads": 0,
-          "exec_ms": 3725.49
+          "exec_ms": 2225.62
         },
         {
           "run": 4,
-          "analyze_ms": 2996.0,
-          "analyze_wall_ms": 2998.98,
+          "analyze_ms": 2465.0,
+          "analyze_wall_ms": 2465.3,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1384,12 +1384,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41042,
           "bp_disk_reads": 0,
-          "exec_ms": 2294.76
+          "exec_ms": 2196.23
         },
         {
           "run": 5,
-          "analyze_ms": 2565.0,
-          "analyze_wall_ms": 2565.67,
+          "analyze_ms": 2474.0,
+          "analyze_wall_ms": 2474.59,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1408,14 +1408,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 41042,
           "bp_disk_reads": 0,
-          "exec_ms": 2253.0
+          "exec_ms": 2640.37
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100) (actual time=2565..2565 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.6e+6 rows=15.9e+6) (actual time=2565..2565 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.6e+6 rows=15.9e+6) (actual time=0.44..2418 rows=2.55e+6 loops=1)\n            -> Table scan on calendar  (cost=1.6e+6 rows=15.9e+6) (actual time=0.437..1371 rows=16e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.55e+6 rows=100) (actual time=2474..2474 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.55e+6 rows=15.4e+6) (actual time=2474..2474 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.55e+6 rows=15.4e+6) (actual time=0.453..2332 rows=2.55e+6 loops=1)\n            -> Table scan on calendar  (cost=1.55e+6 rows=15.4e+6) (actual time=0.45..1340 rows=16e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 2609.0,
-        "median_ms": 2780.5,
-        "median_exec_ms": 2325.03,
+        "run1_ms": 2734.0,
+        "median_ms": 2478.5,
+        "median_exec_ms": 2235.83,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 0.0,
@@ -1441,7 +1441,7 @@
           "xp_price": "price"
         },
         "build_seconds": {
-          "xp_price": 6.93
+          "xp_price": 6.73
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -1450,7 +1450,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1632749.02,
+        "query_cost": 1598084.42,
         "tables": [
           {
             "table_name": "calendar",
@@ -1460,8 +1460,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 8108208,
-            "rows_produced_per_join": 81082,
+            "rows_examined_per_scan": 7934885,
+            "rows_produced_per_join": 79348,
             "filtered": "1.00",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -1470,12 +1470,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=81082)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.63e+6 rows=8.11e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=79349)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.6e+6 rows=7.93e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 270.0,
-          "analyze_wall_ms": 270.07,
+          "analyze_ms": 171.0,
+          "analyze_wall_ms": 171.81,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1492,14 +1492,14 @@
           "Sort_range": 0,
           "Sort_rows": 0,
           "Sort_scan": 0,
-          "bp_read_requests": 38396,
-          "bp_disk_reads": 3709,
-          "exec_ms": 161.4
+          "bp_read_requests": 38395,
+          "bp_disk_reads": 3708,
+          "exec_ms": 153.48
         },
         {
           "run": 2,
-          "analyze_ms": 170.0,
-          "analyze_wall_ms": 170.28,
+          "analyze_ms": 159.0,
+          "analyze_wall_ms": 159.29,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1518,12 +1518,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 161.72
+          "exec_ms": 158.16
         },
         {
           "run": 3,
-          "analyze_ms": 157.0,
-          "analyze_wall_ms": 157.92,
+          "analyze_ms": 155.0,
+          "analyze_wall_ms": 155.86,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1542,12 +1542,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 159.2
+          "exec_ms": 153.48
         },
         {
           "run": 4,
-          "analyze_ms": 158.0,
-          "analyze_wall_ms": 158.64,
+          "analyze_ms": 194.0,
+          "analyze_wall_ms": 195.14,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1566,12 +1566,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 163.43
+          "exec_ms": 206.22
         },
         {
           "run": 5,
-          "analyze_ms": 166.0,
-          "analyze_wall_ms": 166.11,
+          "analyze_ms": 153.0,
+          "analyze_wall_ms": 153.5,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1590,14 +1590,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 188.56
+          "exec_ms": 157.3
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100) (actual time=166..166 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=81082) (actual time=166..166 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.63e+6 rows=8.11e+6) (actual time=166..166 rows=126 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100) (actual time=153..153 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=79349) (actual time=153..153 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.6e+6 rows=7.93e+6) (actual time=153..153 rows=126 loops=1)\n",
       "summary": {
-        "run1_ms": 270.0,
-        "median_ms": 162.0,
-        "median_exec_ms": 162.575,
+        "run1_ms": 171.0,
+        "median_ms": 157.0,
+        "median_exec_ms": 157.73,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 125.0,
@@ -1623,7 +1623,7 @@
           "xp_price": "price"
         },
         "build_seconds": {
-          "xp_price": 6.93
+          "xp_price": 6.73
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -1632,7 +1632,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1632749.02,
+        "query_cost": 1598084.42,
         "tables": [
           {
             "table_name": "calendar",
@@ -1642,8 +1642,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 8108208,
-            "rows_produced_per_join": 90082,
+            "rows_examined_per_scan": 7934885,
+            "rows_produced_per_join": 88156,
             "filtered": "1.11",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -1652,12 +1652,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=90082)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.63e+6 rows=8.11e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=88157)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.6e+6 rows=7.93e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 60.4,
-          "analyze_wall_ms": 60.85,
+          "analyze_ms": 55.6,
+          "analyze_wall_ms": 55.95,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1676,12 +1676,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31428,
           "bp_disk_reads": 0,
-          "exec_ms": 69.35
+          "exec_ms": 53.57
         },
         {
           "run": 2,
-          "analyze_ms": 59.9,
-          "analyze_wall_ms": 60.41,
+          "analyze_ms": 52.8,
+          "analyze_wall_ms": 53.15,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1700,12 +1700,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31428,
           "bp_disk_reads": 0,
-          "exec_ms": 57.26
+          "exec_ms": 54.11
         },
         {
           "run": 3,
-          "analyze_ms": 58.1,
-          "analyze_wall_ms": 58.69,
+          "analyze_ms": 61.3,
+          "analyze_wall_ms": 61.64,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1724,12 +1724,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31428,
           "bp_disk_reads": 0,
-          "exec_ms": 58.33
+          "exec_ms": 62.99
         },
         {
           "run": 4,
-          "analyze_ms": 55.5,
-          "analyze_wall_ms": 55.93,
+          "analyze_ms": 56.3,
+          "analyze_wall_ms": 56.79,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1748,12 +1748,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31428,
           "bp_disk_reads": 0,
-          "exec_ms": 58.02
+          "exec_ms": 58.98
         },
         {
           "run": 5,
-          "analyze_ms": 60.4,
-          "analyze_wall_ms": 60.99,
+          "analyze_ms": 56.0,
+          "analyze_wall_ms": 56.32,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1772,14 +1772,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 31428,
           "bp_disk_reads": 0,
-          "exec_ms": 60.38
+          "exec_ms": 56.54
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100) (actual time=60.4..60.4 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=90082) (actual time=60.4..60.4 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.63e+6 rows=8.11e+6) (actual time=60.4..60.4 rows=141 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100) (actual time=55.9..56 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=88157) (actual time=55.9..56 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.6e+6 rows=7.93e+6) (actual time=55.9..56 rows=141 loops=1)\n",
       "summary": {
-        "run1_ms": 60.4,
-        "median_ms": 59.0,
-        "median_exec_ms": 58.175,
+        "run1_ms": 55.6,
+        "median_ms": 56.15,
+        "median_exec_ms": 57.76,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 140.0,
@@ -1805,7 +1805,7 @@
           "xp_price": "price"
         },
         "build_seconds": {
-          "xp_price": 6.93
+          "xp_price": 6.73
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -1814,7 +1814,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1632749.02,
+        "query_cost": 1598084.42,
         "tables": [
           {
             "table_name": "calendar",
@@ -1824,8 +1824,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 8108208,
-            "rows_produced_per_join": 90082,
+            "rows_examined_per_scan": 7934885,
+            "rows_produced_per_join": 88156,
             "filtered": "1.11",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -1834,12 +1834,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=90082)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.63e+6 rows=8.11e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=88157)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.6e+6 rows=7.93e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 16.4,
-          "analyze_wall_ms": 16.74,
+          "analyze_ms": 16.9,
+          "analyze_wall_ms": 17.23,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1858,12 +1858,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 17.32
+          "exec_ms": 16.61
         },
         {
           "run": 2,
-          "analyze_ms": 16.3,
-          "analyze_wall_ms": 16.72,
+          "analyze_ms": 16.0,
+          "analyze_wall_ms": 16.3,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1882,12 +1882,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 17.93
+          "exec_ms": 16.45
         },
         {
           "run": 3,
-          "analyze_ms": 15.8,
-          "analyze_wall_ms": 16.13,
+          "analyze_ms": 15.5,
+          "analyze_wall_ms": 15.75,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1906,12 +1906,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 16.31
+          "exec_ms": 16.23
         },
         {
           "run": 4,
-          "analyze_ms": 15.5,
-          "analyze_wall_ms": 15.83,
+          "analyze_ms": 15.1,
+          "analyze_wall_ms": 15.38,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1930,12 +1930,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 16.59
+          "exec_ms": 16.04
         },
         {
           "run": 5,
-          "analyze_ms": 15.1,
-          "analyze_wall_ms": 15.41,
+          "analyze_ms": 15.0,
+          "analyze_wall_ms": 15.26,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1954,14 +1954,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 16.58
+          "exec_ms": 15.95
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100) (actual time=15.1..15.1 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=90082) (actual time=15.1..15.1 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.63e+6 rows=8.11e+6) (actual time=15.1..15.1 rows=195 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100) (actual time=15..15 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=88157) (actual time=15..15 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.6e+6 rows=7.93e+6) (actual time=15..15 rows=195 loops=1)\n",
       "summary": {
-        "run1_ms": 16.4,
-        "median_ms": 15.65,
-        "median_exec_ms": 16.585,
+        "run1_ms": 16.9,
+        "median_ms": 15.3,
+        "median_exec_ms": 16.135,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 194.0,
@@ -1987,7 +1987,7 @@
           "xp_price": "price"
         },
         "build_seconds": {
-          "xp_price": 6.93
+          "xp_price": 6.73
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -1996,7 +1996,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1632749.02,
+        "query_cost": 1598084.42,
         "tables": [
           {
             "table_name": "calendar",
@@ -2006,8 +2006,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 8108208,
-            "rows_produced_per_join": 90082,
+            "rows_examined_per_scan": 7934885,
+            "rows_produced_per_join": 88156,
             "filtered": "1.11",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -2016,12 +2016,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=90082)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.63e+6 rows=8.11e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=88157)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.6e+6 rows=7.93e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 9.81,
-          "analyze_wall_ms": 10.19,
+          "analyze_ms": 14.9,
+          "analyze_wall_ms": 15.53,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2040,12 +2040,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 8.68
+          "exec_ms": 25.93
         },
         {
           "run": 2,
-          "analyze_ms": 7.95,
-          "analyze_wall_ms": 8.43,
+          "analyze_ms": 17.4,
+          "analyze_wall_ms": 18.28,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2064,12 +2064,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 8.81
+          "exec_ms": 17.92
         },
         {
           "run": 3,
-          "analyze_ms": 8.02,
-          "analyze_wall_ms": 8.35,
+          "analyze_ms": 16.0,
+          "analyze_wall_ms": 16.52,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2088,12 +2088,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 8.26
+          "exec_ms": 15.14
         },
         {
           "run": 4,
-          "analyze_ms": 8.93,
-          "analyze_wall_ms": 9.35,
+          "analyze_ms": 28.4,
+          "analyze_wall_ms": 29.83,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2112,12 +2112,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 8.94
+          "exec_ms": 27.9
         },
         {
           "run": 5,
-          "analyze_ms": 7.85,
-          "analyze_wall_ms": 8.15,
+          "analyze_ms": 26.4,
+          "analyze_wall_ms": 27.25,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2136,14 +2136,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 9.17
+          "exec_ms": 18.95
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100) (actual time=7.83..7.85 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.63e+6 rows=90082) (actual time=7.83..7.85 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.63e+6 rows=8.11e+6) (actual time=7.83..7.84 rows=310 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.6e+6 rows=100) (actual time=26.4..26.4 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.6e+6 rows=88157) (actual time=26.4..26.4 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.6e+6 rows=7.93e+6) (actual time=26.4..26.4 rows=310 loops=1)\n",
       "summary": {
-        "run1_ms": 9.81,
-        "median_ms": 7.985,
-        "median_exec_ms": 8.875,
+        "run1_ms": 14.9,
+        "median_ms": 21.9,
+        "median_exec_ms": 18.435,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 309.0,
@@ -2169,7 +2169,7 @@
           "xp_date_price": "cal_date, price"
         },
         "build_seconds": {
-          "xp_date_price": 9.58
+          "xp_date_price": 7.66
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -2203,8 +2203,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 10.4,
-          "analyze_wall_ms": 10.9,
+          "analyze_ms": 9.13,
+          "analyze_wall_ms": 9.46,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2223,12 +2223,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30096,
           "bp_disk_reads": 0,
-          "exec_ms": 10.69
+          "exec_ms": 9.54
         },
         {
           "run": 2,
-          "analyze_ms": 10.8,
-          "analyze_wall_ms": 11.2,
+          "analyze_ms": 7.72,
+          "analyze_wall_ms": 8.08,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2245,14 +2245,14 @@
           "Sort_range": 0,
           "Sort_rows": 0,
           "Sort_scan": 0,
-          "bp_read_requests": 30096,
+          "bp_read_requests": 30097,
           "bp_disk_reads": 0,
-          "exec_ms": 11.99
+          "exec_ms": 8.31
         },
         {
           "run": 3,
-          "analyze_ms": 9.87,
-          "analyze_wall_ms": 10.35,
+          "analyze_ms": 7.62,
+          "analyze_wall_ms": 7.96,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2271,12 +2271,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30096,
           "bp_disk_reads": 0,
-          "exec_ms": 12.77
+          "exec_ms": 9.31
         },
         {
           "run": 4,
-          "analyze_ms": 11.8,
-          "analyze_wall_ms": 12.2,
+          "analyze_ms": 7.73,
+          "analyze_wall_ms": 8.13,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2295,12 +2295,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30096,
           "bp_disk_reads": 0,
-          "exec_ms": 11.63
+          "exec_ms": 8.46
         },
         {
           "run": 5,
-          "analyze_ms": 11.3,
-          "analyze_wall_ms": 11.8,
+          "analyze_ms": 7.74,
+          "analyze_wall_ms": 8.07,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2319,14 +2319,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 30096,
           "bp_disk_reads": 0,
-          "exec_ms": 10.43
+          "exec_ms": 8.75
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=33829 rows=100) (actual time=11.3..11.3 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=33829 rows=7516) (actual time=11.3..11.3 rows=100 loops=1)\n        -> Index range scan on calendar using xp_date_price over (cal_date = '2026-10-15' AND NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=33829 rows=75162) (actual time=11.3..11.3 rows=126 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=33829 rows=100) (actual time=7.72..7.74 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=33829 rows=7516) (actual time=7.72..7.74 rows=100 loops=1)\n        -> Index range scan on calendar using xp_date_price over (cal_date = '2026-10-15' AND NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=33829 rows=75162) (actual time=7.72..7.73 rows=126 loops=1)\n",
       "summary": {
-        "run1_ms": 10.4,
-        "median_ms": 11.05,
-        "median_exec_ms": 11.81,
+        "run1_ms": 9.13,
+        "median_ms": 7.725,
+        "median_exec_ms": 8.605,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 125.0,
@@ -2352,7 +2352,7 @@
           "xp_date_price": "cal_date, price"
         },
         "build_seconds": {
-          "xp_date_price": 9.58
+          "xp_date_price": 7.66
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -2385,8 +2385,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 402.0,
-          "analyze_wall_ms": 402.93,
+          "analyze_ms": 401.0,
+          "analyze_wall_ms": 400.98,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2405,12 +2405,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1027641,
           "bp_disk_reads": 0,
-          "exec_ms": 381.27
+          "exec_ms": 458.7
         },
         {
           "run": 2,
-          "analyze_ms": 436.0,
-          "analyze_wall_ms": 436.68,
+          "analyze_ms": 363.0,
+          "analyze_wall_ms": 363.66,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2429,12 +2429,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1027641,
           "bp_disk_reads": 0,
-          "exec_ms": 415.87
+          "exec_ms": 342.72
         },
         {
           "run": 3,
-          "analyze_ms": 602.0,
-          "analyze_wall_ms": 602.4,
+          "analyze_ms": 423.0,
+          "analyze_wall_ms": 423.57,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2453,12 +2453,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1027641,
           "bp_disk_reads": 0,
-          "exec_ms": 492.4
+          "exec_ms": 365.7
         },
         {
           "run": 4,
-          "analyze_ms": 635.0,
-          "analyze_wall_ms": 635.49,
+          "analyze_ms": 649.0,
+          "analyze_wall_ms": 650.48,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2477,12 +2477,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1027641,
           "bp_disk_reads": 0,
-          "exec_ms": 426.02
+          "exec_ms": 358.86
         },
         {
           "run": 5,
-          "analyze_ms": 409.0,
-          "analyze_wall_ms": 409.91,
+          "analyze_ms": 354.0,
+          "analyze_wall_ms": 354.8,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2501,14 +2501,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 1027641,
           "bp_disk_reads": 0,
-          "exec_ms": 340.94
+          "exec_ms": 342.97
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=261791 rows=100) (actual time=409..409 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=261791 rows=581658) (actual time=409..409 rows=100 loops=1)\n        -> Filter: (calendar.available = 1)  (cost=261791 rows=581658) (actual time=21.8..399 rows=178541 loops=1)\n            -> Index range scan on calendar using xp_date_price over ('2026-10-15' <= cal_date <= '2026-10-21' AND NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=261791 rows=581658) (actual time=21.8..391 rows=256809 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=261791 rows=100) (actual time=354..354 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=261791 rows=581658) (actual time=354..354 rows=100 loops=1)\n        -> Filter: (calendar.available = 1)  (cost=261791 rows=581658) (actual time=9.95..345 rows=178541 loops=1)\n            -> Index range scan on calendar using xp_date_price over ('2026-10-15' <= cal_date <= '2026-10-21' AND NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=261791 rows=581658) (actual time=9.95..338 rows=256809 loops=1)\n",
       "summary": {
-        "run1_ms": 402.0,
-        "median_ms": 519.0,
-        "median_exec_ms": 420.945,
+        "run1_ms": 401.0,
+        "median_ms": 393.0,
+        "median_exec_ms": 350.915,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 256809.0,
@@ -2534,7 +2534,7 @@
           "xp_date_price": "cal_date, price"
         },
         "build_seconds": {
-          "xp_date_price": 9.58
+          "xp_date_price": 7.66
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -2567,8 +2567,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 1526.0,
-          "analyze_wall_ms": 1526.63,
+          "analyze_ms": 1541.0,
+          "analyze_wall_ms": 1541.23,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2587,12 +2587,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4404141,
           "bp_disk_reads": 0,
-          "exec_ms": 1516.72
+          "exec_ms": 1584.6
         },
         {
           "run": 2,
-          "analyze_ms": 1513.0,
-          "analyze_wall_ms": 1513.21,
+          "analyze_ms": 1727.0,
+          "analyze_wall_ms": 1727.83,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2611,12 +2611,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4404141,
           "bp_disk_reads": 0,
-          "exec_ms": 1723.29
+          "exec_ms": 1466.22
         },
         {
           "run": 3,
-          "analyze_ms": 1952.0,
-          "analyze_wall_ms": 1952.81,
+          "analyze_ms": 1460.0,
+          "analyze_wall_ms": 1460.45,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2635,12 +2635,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4404141,
           "bp_disk_reads": 0,
-          "exec_ms": 1719.97
+          "exec_ms": 1433.35
         },
         {
           "run": 4,
-          "analyze_ms": 1945.0,
-          "analyze_wall_ms": 1945.66,
+          "analyze_ms": 1464.0,
+          "analyze_wall_ms": 1464.6,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2659,12 +2659,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4404141,
           "bp_disk_reads": 0,
-          "exec_ms": 2147.22
+          "exec_ms": 1470.4
         },
         {
           "run": 5,
-          "analyze_ms": 1520.0,
-          "analyze_wall_ms": 1520.86,
+          "analyze_ms": 1459.0,
+          "analyze_wall_ms": 1460.0,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2683,14 +2683,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 4404141,
           "bp_disk_reads": 0,
-          "exec_ms": 1488.53
+          "exec_ms": 1423.65
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.19e+6 rows=100) (actual time=1520..1520 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.19e+6 rows=2.64e+6) (actual time=1520..1520 rows=100 loops=1)\n        -> Filter: (calendar.available = 1)  (cost=1.19e+6 rows=2.64e+6) (actual time=25.4..1479 rows=813452 loops=1)\n            -> Index range scan on calendar using xp_date_price over ('2026-10-15' <= cal_date <= '2026-11-13' AND NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.19e+6 rows=2.64e+6) (actual time=25.4..1448 rows=1.1e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.19e+6 rows=100) (actual time=1459..1459 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.19e+6 rows=2.64e+6) (actual time=1459..1459 rows=100 loops=1)\n        -> Filter: (calendar.available = 1)  (cost=1.19e+6 rows=2.64e+6) (actual time=9.56..1419 rows=813452 loops=1)\n            -> Index range scan on calendar using xp_date_price over ('2026-10-15' <= cal_date <= '2026-11-13' AND NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.19e+6 rows=2.64e+6) (actual time=9.56..1388 rows=1.1e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 1526.0,
-        "median_ms": 1732.5,
-        "median_exec_ms": 1721.63,
+        "run1_ms": 1541.0,
+        "median_ms": 1462.0,
+        "median_exec_ms": 1449.785,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 1100610.0,
@@ -2716,7 +2716,7 @@
           "xp_date_price": "cal_date, price"
         },
         "build_seconds": {
-          "xp_date_price": 9.58
+          "xp_date_price": 7.66
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -2725,7 +2725,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1625738.12,
+        "query_cost": 1544140.02,
         "tables": [
           {
             "table_name": "calendar",
@@ -2733,9 +2733,9 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 16146307,
-            "rows_produced_per_join": 725669,
-            "filtered": "4.49",
+            "rows_examined_per_scan": 15330326,
+            "rows_produced_per_join": 689864,
+            "filtered": "4.50",
             "using_index": null,
             "attached_condition": "((`airbnb_la`.`calendar`.`available` = 1) and (`airbnb_la`.`calendar`.`price` is not null) and (`airbnb_la`.`calendar`.`cal_date` between '2026-10-15' and '2027-01-12'))"
           }
@@ -2743,12 +2743,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.63e+6 rows=16.1e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.63e+6 rows=16.1e+6)\n            -> Table scan on calendar  (cost=1.63e+6 rows=16.1e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.54e+6 rows=100)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.54e+6 rows=15.3e+6)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.54e+6 rows=15.3e+6)\n            -> Table scan on calendar  (cost=1.54e+6 rows=15.3e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 2716.0,
-          "analyze_wall_ms": 2717.1,
+          "analyze_ms": 2476.0,
+          "analyze_wall_ms": 2476.24,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2765,14 +2765,14 @@
           "Sort_range": 0,
           "Sort_rows": 100,
           "Sort_scan": 1,
-          "bp_read_requests": 41045,
+          "bp_read_requests": 41465,
           "bp_disk_reads": 0,
-          "exec_ms": 2632.81
+          "exec_ms": 2204.42
         },
         {
           "run": 2,
-          "analyze_ms": 2550.0,
-          "analyze_wall_ms": 2550.9,
+          "analyze_ms": 2466.0,
+          "analyze_wall_ms": 2466.99,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2791,12 +2791,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41045,
           "bp_disk_reads": 0,
-          "exec_ms": 2437.46
+          "exec_ms": 2186.5
         },
         {
           "run": 3,
-          "analyze_ms": 2603.0,
-          "analyze_wall_ms": 2603.88,
+          "analyze_ms": 2482.0,
+          "analyze_wall_ms": 2482.97,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2815,12 +2815,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41045,
           "bp_disk_reads": 0,
-          "exec_ms": 2262.69
+          "exec_ms": 2206.71
         },
         {
           "run": 4,
-          "analyze_ms": 2468.0,
-          "analyze_wall_ms": 2468.4,
+          "analyze_ms": 2441.0,
+          "analyze_wall_ms": 2441.42,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2839,12 +2839,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 41045,
           "bp_disk_reads": 0,
-          "exec_ms": 2197.14
+          "exec_ms": 2186.28
         },
         {
           "run": 5,
-          "analyze_ms": 2460.0,
-          "analyze_wall_ms": 2460.55,
+          "analyze_ms": 2445.0,
+          "analyze_wall_ms": 2445.53,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2863,14 +2863,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 41045,
           "bp_disk_reads": 0,
-          "exec_ms": 2229.21
+          "exec_ms": 2195.25
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.63e+6 rows=100) (actual time=2460..2460 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.63e+6 rows=16.1e+6) (actual time=2460..2460 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.63e+6 rows=16.1e+6) (actual time=0.447..2318 rows=2.55e+6 loops=1)\n            -> Table scan on calendar  (cost=1.63e+6 rows=16.1e+6) (actual time=0.444..1327 rows=16e+6 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.54e+6 rows=100) (actual time=2445..2445 rows=100 loops=1)\n    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.54e+6 rows=15.3e+6) (actual time=2445..2445 rows=100 loops=1)\n        -> Filter: ((calendar.available = 1) and (calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.54e+6 rows=15.3e+6) (actual time=0.438..2306 rows=2.55e+6 loops=1)\n            -> Table scan on calendar  (cost=1.54e+6 rows=15.3e+6) (actual time=0.435..1316 rows=16e+6 loops=1)\n",
       "summary": {
-        "run1_ms": 2716.0,
-        "median_ms": 2509.0,
-        "median_exec_ms": 2245.95,
+        "run1_ms": 2476.0,
+        "median_ms": 2455.5,
+        "median_exec_ms": 2190.875,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 0.0,
@@ -2896,7 +2896,7 @@
           "xp_price_date": "price, cal_date"
         },
         "build_seconds": {
-          "xp_price_date": 7.04
+          "xp_price_date": 6.35
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -2905,7 +2905,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1605289.92,
+        "query_cost": 1556993.22,
         "tables": [
           {
             "table_name": "calendar",
@@ -2915,8 +2915,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 7970912,
-            "rows_produced_per_join": 79709,
+            "rows_examined_per_scan": 7729429,
+            "rows_produced_per_join": 77294,
             "filtered": "1.00",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -2925,12 +2925,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=79709)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.61e+6 rows=7.97e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=77294)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.56e+6 rows=7.73e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 177.0,
-          "analyze_wall_ms": 177.82,
+          "analyze_ms": 178.0,
+          "analyze_wall_ms": 178.47,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2949,12 +2949,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 38395,
           "bp_disk_reads": 3708,
-          "exec_ms": 161.57
+          "exec_ms": 160.3
         },
         {
           "run": 2,
           "analyze_ms": 157.0,
-          "analyze_wall_ms": 157.11,
+          "analyze_wall_ms": 157.55,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2973,12 +2973,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 154.05
+          "exec_ms": 156.67
         },
         {
           "run": 3,
           "analyze_ms": 153.0,
-          "analyze_wall_ms": 153.1,
+          "analyze_wall_ms": 153.78,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2997,12 +2997,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 156.54
+          "exec_ms": 152.69
         },
         {
           "run": 4,
-          "analyze_ms": 157.0,
-          "analyze_wall_ms": 157.6,
+          "analyze_ms": 153.0,
+          "analyze_wall_ms": 153.66,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3021,12 +3021,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 170.96
+          "exec_ms": 159.26
         },
         {
           "run": 5,
-          "analyze_ms": 184.0,
-          "analyze_wall_ms": 184.79,
+          "analyze_ms": 157.0,
+          "analyze_wall_ms": 157.33,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3045,14 +3045,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 34623,
           "bp_disk_reads": 0,
-          "exec_ms": 171.79
+          "exec_ms": 154.02
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=184..184 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=79709) (actual time=184..184 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.61e+6 rows=7.97e+6) (actual time=184..184 rows=126 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=157..157 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=77294) (actual time=157..157 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.cal_date = DATE'2026-10-15') and (calendar.price is not null))  (cost=1.56e+6 rows=7.73e+6) (actual time=157..157 rows=126 loops=1)\n",
       "summary": {
-        "run1_ms": 177.0,
-        "median_ms": 157.0,
-        "median_exec_ms": 163.75,
+        "run1_ms": 178.0,
+        "median_ms": 155.0,
+        "median_exec_ms": 155.345,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 125.0,
@@ -3078,7 +3078,7 @@
           "xp_price_date": "price, cal_date"
         },
         "build_seconds": {
-          "xp_price_date": 7.04
+          "xp_price_date": 6.35
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -3087,7 +3087,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1605289.92,
+        "query_cost": 1556993.22,
         "tables": [
           {
             "table_name": "calendar",
@@ -3097,8 +3097,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 7970912,
-            "rows_produced_per_join": 88556,
+            "rows_examined_per_scan": 7729429,
+            "rows_produced_per_join": 85873,
             "filtered": "1.11",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -3107,12 +3107,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=88557)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.61e+6 rows=7.97e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=85874)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.56e+6 rows=7.73e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 57.9,
-          "analyze_wall_ms": 58.32,
+          "analyze_ms": 53.9,
+          "analyze_wall_ms": 54.26,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3131,12 +3131,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31427,
           "bp_disk_reads": 0,
-          "exec_ms": 58.73
+          "exec_ms": 54.49
         },
         {
           "run": 2,
-          "analyze_ms": 56.9,
-          "analyze_wall_ms": 57.3,
+          "analyze_ms": 52.6,
+          "analyze_wall_ms": 53.01,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3155,12 +3155,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31427,
           "bp_disk_reads": 0,
-          "exec_ms": 57.35
+          "exec_ms": 55.11
         },
         {
           "run": 3,
-          "analyze_ms": 55.6,
-          "analyze_wall_ms": 55.92,
+          "analyze_ms": 53.4,
+          "analyze_wall_ms": 53.82,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3179,12 +3179,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31427,
           "bp_disk_reads": 0,
-          "exec_ms": 57.04
+          "exec_ms": 54.21
         },
         {
           "run": 4,
-          "analyze_ms": 55.1,
-          "analyze_wall_ms": 55.45,
+          "analyze_ms": 52.7,
+          "analyze_wall_ms": 53.05,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3203,12 +3203,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31427,
           "bp_disk_reads": 0,
-          "exec_ms": 56.21
+          "exec_ms": 54.41
         },
         {
           "run": 5,
-          "analyze_ms": 53.7,
-          "analyze_wall_ms": 54.09,
+          "analyze_ms": 52.8,
+          "analyze_wall_ms": 53.15,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3227,14 +3227,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 31427,
           "bp_disk_reads": 0,
-          "exec_ms": 53.7
+          "exec_ms": 53.86
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=53.7..53.7 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=88557) (actual time=53.7..53.7 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.61e+6 rows=7.97e+6) (actual time=53.7..53.7 rows=141 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=52.8..52.8 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=85874) (actual time=52.8..52.8 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-10-21'))  (cost=1.56e+6 rows=7.73e+6) (actual time=52.8..52.8 rows=141 loops=1)\n",
       "summary": {
-        "run1_ms": 57.9,
-        "median_ms": 55.35,
-        "median_exec_ms": 56.625,
+        "run1_ms": 53.9,
+        "median_ms": 52.75,
+        "median_exec_ms": 54.31,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 140.0,
@@ -3260,7 +3260,7 @@
           "xp_price_date": "price, cal_date"
         },
         "build_seconds": {
-          "xp_price_date": 7.04
+          "xp_price_date": 6.35
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -3269,7 +3269,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1605289.92,
+        "query_cost": 1556993.22,
         "tables": [
           {
             "table_name": "calendar",
@@ -3279,8 +3279,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 7970912,
-            "rows_produced_per_join": 88556,
+            "rows_examined_per_scan": 7729429,
+            "rows_produced_per_join": 85873,
             "filtered": "1.11",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -3289,12 +3289,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=88557)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.61e+6 rows=7.97e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=85874)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.56e+6 rows=7.73e+6)\n",
       "runs": [
         {
           "run": 1,
           "analyze_ms": 15.3,
-          "analyze_wall_ms": 15.6,
+          "analyze_wall_ms": 15.62,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3313,12 +3313,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 16.19
+          "exec_ms": 16.76
         },
         {
           "run": 2,
-          "analyze_ms": 16.1,
-          "analyze_wall_ms": 16.35,
+          "analyze_ms": 16.6,
+          "analyze_wall_ms": 16.79,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3337,12 +3337,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 17.48
+          "exec_ms": 17.76
         },
         {
           "run": 3,
           "analyze_ms": 16.4,
-          "analyze_wall_ms": 16.72,
+          "analyze_wall_ms": 16.65,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3361,12 +3361,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 17.75
+          "exec_ms": 17.6
         },
         {
           "run": 4,
-          "analyze_ms": 15.9,
-          "analyze_wall_ms": 16.16,
+          "analyze_ms": 16.4,
+          "analyze_wall_ms": 16.66,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3385,12 +3385,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 16.84
+          "exec_ms": 17.63
         },
         {
           "run": 5,
-          "analyze_ms": 15.6,
-          "analyze_wall_ms": 15.95,
+          "analyze_ms": 15.2,
+          "analyze_wall_ms": 15.42,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3409,14 +3409,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 31020,
           "bp_disk_reads": 0,
-          "exec_ms": 16.98
+          "exec_ms": 16.2
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=15.6..15.6 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=88557) (actual time=15.6..15.6 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.61e+6 rows=7.97e+6) (actual time=15.6..15.6 rows=195 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=15.2..15.2 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=85874) (actual time=15.2..15.2 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2026-11-13'))  (cost=1.56e+6 rows=7.73e+6) (actual time=15.2..15.2 rows=195 loops=1)\n",
       "summary": {
         "run1_ms": 15.3,
-        "median_ms": 16.0,
-        "median_exec_ms": 17.23,
+        "median_ms": 16.4,
+        "median_exec_ms": 17.615,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 194.0,
@@ -3442,7 +3442,7 @@
           "xp_price_date": "price, cal_date"
         },
         "build_seconds": {
-          "xp_price_date": 7.04
+          "xp_price_date": 6.35
         },
         "index_mb": {
           "PRIMARY": 694.0,
@@ -3451,7 +3451,7 @@
       },
       "sql": "SELECT listing_id, cal_date, price\nFROM calendar\nWHERE available = 1\n  AND price IS NOT NULL\n  AND cal_date BETWEEN %(lo)s AND %(hi)s\nORDER BY price\nLIMIT 100",
       "estimate": {
-        "query_cost": 1605289.92,
+        "query_cost": 1556993.22,
         "tables": [
           {
             "table_name": "calendar",
@@ -3461,8 +3461,8 @@
               "price"
             ],
             "key_length": "5",
-            "rows_examined_per_scan": 7970912,
-            "rows_produced_per_join": 88556,
+            "rows_examined_per_scan": 7729429,
+            "rows_produced_per_join": 85873,
             "filtered": "1.11",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`calendar`.`available` = 1)"
@@ -3471,12 +3471,12 @@
         "using_filesort": false,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=88557)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.61e+6 rows=7.97e+6)\n",
+      "plan_tree": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=85874)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.56e+6 rows=7.73e+6)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 8.02,
-          "analyze_wall_ms": 8.35,
+          "analyze_ms": 7.83,
+          "analyze_wall_ms": 8.08,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3495,12 +3495,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 9.09
+          "exec_ms": 9.05
         },
         {
           "run": 2,
-          "analyze_ms": 7.94,
-          "analyze_wall_ms": 8.26,
+          "analyze_ms": 7.68,
+          "analyze_wall_ms": 7.9,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3519,12 +3519,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 9.22
+          "exec_ms": 9.0
         },
         {
           "run": 3,
-          "analyze_ms": 7.77,
-          "analyze_wall_ms": 8.01,
+          "analyze_ms": 7.72,
+          "analyze_wall_ms": 7.93,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3543,12 +3543,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 8.98
+          "exec_ms": 8.94
         },
         {
           "run": 4,
-          "analyze_ms": 7.76,
-          "analyze_wall_ms": 8.09,
+          "analyze_ms": 7.65,
+          "analyze_wall_ms": 7.86,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3567,12 +3567,12 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 9.06
+          "exec_ms": 9.03
         },
         {
           "run": 5,
-          "analyze_ms": 7.77,
-          "analyze_wall_ms": 8.04,
+          "analyze_ms": 7.71,
+          "analyze_wall_ms": 7.92,
           "rows": 100.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -3591,14 +3591,14 @@
           "Sort_scan": 0,
           "bp_read_requests": 30937,
           "bp_disk_reads": 0,
-          "exec_ms": 9.04
+          "exec_ms": 8.89
         }
       ],
-      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=7.75..7.77 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.61e+6 rows=88557) (actual time=7.75..7.77 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.61e+6 rows=7.97e+6) (actual time=7.75..7.76 rows=310 loops=1)\n",
+      "explain_analyze": "-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=7.7..7.71 rows=100 loops=1)\n    -> Filter: (calendar.available = 1)  (cost=1.56e+6 rows=85874) (actual time=7.7..7.71 rows=100 loops=1)\n        -> Index range scan on calendar using xp_price_date over (NULL < price), with index condition: ((calendar.price is not null) and (calendar.cal_date between '2026-10-15' and '2027-01-12'))  (cost=1.56e+6 rows=7.73e+6) (actual time=7.69..7.7 rows=310 loops=1)\n",
       "summary": {
-        "run1_ms": 8.02,
-        "median_ms": 7.77,
-        "median_exec_ms": 9.05,
+        "run1_ms": 7.83,
+        "median_ms": 7.695,
+        "median_exec_ms": 8.97,
         "rows": 100.0,
         "Handler_read_key": 1.0,
         "Handler_read_next": 309.0,

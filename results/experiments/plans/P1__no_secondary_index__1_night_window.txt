@@ -9,15 +9,15 @@ ORDER BY price
 LIMIT 100
 
 -- EXPLAIN FORMAT=TREE (estimated)
--> Limit: 100 row(s)  (cost=1.61e+6 rows=100)
-    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6)
-        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.61e+6 rows=16e+6)
-            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6)
+-> Limit: 100 row(s)  (cost=1.56e+6 rows=100)
+    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6)
+        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.56e+6 rows=15.5e+6)
+            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6)
 
 
 -- EXPLAIN ANALYZE (last run)
--> Limit: 100 row(s)  (cost=1.61e+6 rows=100) (actual time=1649..1649 rows=100 loops=1)
-    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.61e+6 rows=16e+6) (actual time=1649..1649 rows=100 loops=1)
-        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.61e+6 rows=16e+6) (actual time=0.435..1646 rows=25185 loops=1)
-            -> Table scan on calendar  (cost=1.61e+6 rows=16e+6) (actual time=0.433..1346 rows=16e+6 loops=1)
+-> Limit: 100 row(s)  (cost=1.56e+6 rows=100) (actual time=1612..1612 rows=100 loops=1)
+    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=1.56e+6 rows=15.5e+6) (actual time=1612..1612 rows=100 loops=1)
+        -> Filter: ((calendar.cal_date = DATE'2026-10-15') and (calendar.available = 1) and (calendar.price is not null))  (cost=1.56e+6 rows=15.5e+6) (actual time=0.434..1610 rows=25185 loops=1)
+            -> Table scan on calendar  (cost=1.56e+6 rows=15.5e+6) (actual time=0.432..1318 rows=16e+6 loops=1)
 

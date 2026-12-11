@@ -21,10 +21,10 @@ LIMIT %(limit)s
 
 
 -- EXPLAIN ANALYZE (last run)
--> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.866..0.904 rows=50 loops=1)
-    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.866..0.903 rows=50 loops=1)
-        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.865..0.865 rows=52 loops=1)
-            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0538..0.753 rows=872 loops=1)
-                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0535..0.702 rows=1491 loops=1)
-        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=629e-6..643e-6 rows=0.962 loops=52)
+-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.831..0.868 rows=50 loops=1)
+    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.831..0.866 rows=50 loops=1)
+        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.83..0.831 rows=52 loops=1)
+            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.05..0.723 rows=872 loops=1)
+                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0498..0.675 rows=1491 loops=1)
+        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=603e-6..619e-6 rows=0.962 loops=52)
 

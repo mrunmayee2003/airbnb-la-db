@@ -16,8 +16,8 @@ LIMIT 100
 
 
 -- EXPLAIN ANALYZE (last run)
--> Limit: 100 row(s)  (cost=21294 rows=100) (actual time=44.9..44.9 rows=100 loops=1)
-    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=21294 rows=82192) (actual time=44.9..44.9 rows=100 loops=1)
-        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=21294 rows=82192) (actual time=7.18..43.4 rows=25185 loops=1)
-            -> Index lookup on calendar using xp_date (cal_date = DATE'2026-10-15')  (cost=21294 rows=82192) (actual time=7.18..42.2 rows=43781 loops=1)
+-> Limit: 100 row(s)  (cost=21294 rows=100) (actual time=48.1..48.1 rows=100 loops=1)
+    -> Sort: calendar.price, limit input to 100 row(s) per chunk  (cost=21294 rows=82192) (actual time=48.1..48.1 rows=100 loops=1)
+        -> Filter: ((calendar.available = 1) and (calendar.price is not null))  (cost=21294 rows=82192) (actual time=7.79..46.6 rows=25185 loops=1)
+            -> Index lookup on calendar using xp_date (cal_date = DATE'2026-10-15')  (cost=21294 rows=82192) (actual time=7.79..45.4 rows=43781 loops=1)
 

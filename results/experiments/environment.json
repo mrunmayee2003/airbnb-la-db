@@ -18,7 +18,7 @@
   },
   "runs_per_config": 5,
   "args": {
-    "only": "W,P1,P2,P3,P3S,P4,Q3",
+    "only": "P4",
     "runs": 5,
     "start": "2026-10-15",
     "compare_date": "2027-01-12",

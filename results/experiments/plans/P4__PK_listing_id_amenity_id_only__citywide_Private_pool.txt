@@ -10,19 +10,19 @@ ORDER BY l.review_score DESC, l.price
 LIMIT %(limit)s
 
 -- EXPLAIN FORMAT=TREE (estimated)
--> Limit: 50 row(s)  (cost=13570 rows=50)
-    -> Nested loop inner join  (cost=13570 rows=47526)
-        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526)
-            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526)
-                -> Table scan on l  (cost=4857 rows=47526)
+-> Limit: 50 row(s)  (cost=12399 rows=50)
+    -> Nested loop inner join  (cost=12399 rows=43396)
+        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396)
+            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396)
+                -> Table scan on l  (cost=4444 rows=43396)
         -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1)
 
 
 -- EXPLAIN ANALYZE (last run)
--> Limit: 50 row(s)  (cost=13570 rows=50) (actual time=13.7..19.5 rows=50 loops=1)
-    -> Nested loop inner join  (cost=13570 rows=47526) (actual time=13.7..19.5 rows=50 loops=1)
-        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526) (actual time=13.5..13.8 rows=6390 loops=1)
-            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526) (actual time=0.0158..7.27 rows=22925 loops=1)
-                -> Table scan on l  (cost=4857 rows=47526) (actual time=0.0155..5.74 rows=43781 loops=1)
-        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1) (actual time=845e-6..845e-6 rows=0.00782 loops=6390)
+-> Limit: 50 row(s)  (cost=12399 rows=50) (actual time=13..17.7 rows=50 loops=1)
+    -> Nested loop inner join  (cost=12399 rows=43396) (actual time=13..17.7 rows=50 loops=1)
+        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396) (actual time=12.9..13.2 rows=6390 loops=1)
+            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396) (actual time=0.0151..7.03 rows=22925 loops=1)
+                -> Table scan on l  (cost=4444 rows=43396) (actual time=0.0146..5.55 rows=43781 loops=1)
+        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1) (actual time=669e-6..669e-6 rows=0.00782 loops=6390)
 

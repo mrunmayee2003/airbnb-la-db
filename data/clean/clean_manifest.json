@@ -1,0 +1,30 @@
+{
+  "decisions": {
+    "neighbourhoods_added_from_listings": 0,
+    "listing_price_null": 7094,
+    "listing_review_score_null": 10845,
+    "calendar_missing_source_columns": [
+      "price"
+    ],
+    "calendar_price_null_fraction_first_chunk": 1.0,
+    "calendar_price_source": "listing-level price copied into calendar.price (source calendar prices blank)"
+  },
+  "rows": {
+    "neighbourhood": 270,
+    "host": 20912,
+    "listing": 43781,
+    "amenity": 9437,
+    "listing_amenity": 1687885,
+    "calendar": 15980081,
+    "review": 1890200
+  },
+  "dropped": {
+    "listings_invalid_id_nbhd_or_room_type": 0,
+    "listings_duplicate_id": 0,
+    "listings_unparseable_amenities": 0,
+    "calendar_orphan_listing": 0,
+    "calendar_bad_or_duplicate": 0,
+    "review_orphan_listing": 0,
+    "review_bad_or_duplicate": 0
+  }
+}

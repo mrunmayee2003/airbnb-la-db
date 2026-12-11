@@ -94,8 +94,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 2.98,
-          "analyze_wall_ms": 3.28,
+          "analyze_ms": 1.62,
+          "analyze_wall_ms": 1.83,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -114,12 +114,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4661,
           "bp_disk_reads": 0,
-          "exec_ms": 1.57
+          "exec_ms": 1.25
         },
         {
           "run": 2,
-          "analyze_ms": 0.935,
-          "analyze_wall_ms": 1.18,
+          "analyze_ms": 0.872,
+          "analyze_wall_ms": 1.03,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -138,12 +138,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4661,
           "bp_disk_reads": 0,
-          "exec_ms": 1.33
+          "exec_ms": 1.14
         },
         {
           "run": 3,
-          "analyze_ms": 0.905,
-          "analyze_wall_ms": 1.1,
+          "analyze_ms": 0.878,
+          "analyze_wall_ms": 1.01,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -162,12 +162,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4661,
           "bp_disk_reads": 0,
-          "exec_ms": 1.33
+          "exec_ms": 1.15
         },
         {
           "run": 4,
-          "analyze_ms": 0.903,
-          "analyze_wall_ms": 1.26,
+          "analyze_ms": 0.867,
+          "analyze_wall_ms": 1.01,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -186,12 +186,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4661,
           "bp_disk_reads": 0,
-          "exec_ms": 1.63
+          "exec_ms": 1.19
         },
         {
           "run": 5,
-          "analyze_ms": 0.932,
-          "analyze_wall_ms": 1.2,
+          "analyze_ms": 0.865,
+          "analyze_wall_ms": 1.03,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -210,14 +210,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 4661,
           "bp_disk_reads": 0,
-          "exec_ms": 1.67
+          "exec_ms": 1.16
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.892..0.932 rows=50 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.892..0.93 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.891..0.892 rows=52 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0533..0.753 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0529..0.702 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=656e-6..672e-6 rows=0.962 loops=52)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.827..0.865 rows=50 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.827..0.864 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.825..0.827 rows=52 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0491..0.719 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0488..0.67 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=616e-6..631e-6 rows=0.962 loops=52)\n",
       "summary": {
-        "run1_ms": 2.98,
-        "median_ms": 0.919,
-        "median_exec_ms": 1.48,
+        "run1_ms": 1.62,
+        "median_ms": 0.869,
+        "median_exec_ms": 1.155,
         "rows": 50.0,
         "Handler_read_key": 55.0,
         "Handler_read_next": 1491.0,
@@ -248,7 +248,7 @@
       },
       "sql": "SELECT l.listing_id, l.name, l.room_type, l.review_score, l.price\nFROM amenity a\nJOIN listing_amenity la ON la.amenity_id = a.amenity_id\nJOIN listing l          ON l.listing_id = la.listing_id\nWHERE a.amenity_name = %(amenity)s\n  AND l.review_score >= %(min_score)s\nORDER BY l.review_score DESC, l.price\nLIMIT %(limit)s",
       "estimate": {
-        "query_cost": 10400.99,
+        "query_cost": 9506.21,
         "tables": [
           {
             "table_name": "a",
@@ -270,8 +270,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 47526,
-            "rows_produced_per_join": 15840,
+            "rows_examined_per_scan": 43396,
+            "rows_produced_per_join": 14463,
             "filtered": "33.33",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`l`.`review_score` >= 4.80)"
@@ -286,7 +286,7 @@
             ],
             "key_length": "10",
             "rows_examined_per_scan": 1,
-            "rows_produced_per_join": 15840,
+            "rows_produced_per_join": 14463,
             "filtered": "100.00",
             "using_index": true,
             "attached_condition": null
@@ -295,59 +295,11 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 50 row(s)  (cost=13570 rows=50)\n    -> Nested loop inner join  (cost=13570 rows=47526)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526)\n                -> Table scan on l  (cost=4857 rows=47526)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1)\n",
+      "plan_tree": "-> Limit: 50 row(s)  (cost=12399 rows=50)\n    -> Nested loop inner join  (cost=12399 rows=43396)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396)\n                -> Table scan on l  (cost=4444 rows=43396)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 13.1,
-          "analyze_wall_ms": 13.79,
-          "rows": 50.0,
-          "Created_tmp_disk_tables": 0,
-          "Created_tmp_tables": 0,
-          "Handler_read_first": 1,
-          "Handler_read_key": 53,
-          "Handler_read_next": 0,
-          "Handler_read_prev": 0,
-          "Handler_read_rnd": 0,
-          "Handler_read_rnd_next": 43782,
-          "Select_full_join": 0,
-          "Select_range": 0,
-          "Select_scan": 1,
-          "Sort_merge_passes": 1,
-          "Sort_range": 0,
-          "Sort_rows": 22925,
-          "Sort_scan": 1,
-          "bp_read_requests": 883,
-          "bp_disk_reads": 0,
-          "exec_ms": 13.02
-        },
-        {
-          "run": 2,
           "analyze_ms": 12.7,
-          "analyze_wall_ms": 13.31,
-          "rows": 50.0,
-          "Created_tmp_disk_tables": 0,
-          "Created_tmp_tables": 0,
-          "Handler_read_first": 1,
-          "Handler_read_key": 53,
-          "Handler_read_next": 0,
-          "Handler_read_prev": 0,
-          "Handler_read_rnd": 0,
-          "Handler_read_rnd_next": 43782,
-          "Select_full_join": 0,
-          "Select_range": 0,
-          "Select_scan": 1,
-          "Sort_merge_passes": 1,
-          "Sort_range": 0,
-          "Sort_rows": 22925,
-          "Sort_scan": 1,
-          "bp_read_requests": 883,
-          "bp_disk_reads": 0,
-          "exec_ms": 12.95
-        },
-        {
-          "run": 3,
-          "analyze_ms": 12.6,
           "analyze_wall_ms": 13.21,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
@@ -367,12 +319,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 883,
           "bp_disk_reads": 0,
-          "exec_ms": 12.95
+          "exec_ms": 12.84
         },
         {
-          "run": 4,
-          "analyze_ms": 12.6,
-          "analyze_wall_ms": 13.16,
+          "run": 2,
+          "analyze_ms": 12.1,
+          "analyze_wall_ms": 12.61,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -391,12 +343,60 @@
           "Sort_scan": 1,
           "bp_read_requests": 883,
           "bp_disk_reads": 0,
-          "exec_ms": 12.91
+          "exec_ms": 12.76
+        },
+        {
+          "run": 3,
+          "analyze_ms": 12.4,
+          "analyze_wall_ms": 12.92,
+          "rows": 50.0,
+          "Created_tmp_disk_tables": 0,
+          "Created_tmp_tables": 0,
+          "Handler_read_first": 1,
+          "Handler_read_key": 53,
+          "Handler_read_next": 0,
+          "Handler_read_prev": 0,
+          "Handler_read_rnd": 0,
+          "Handler_read_rnd_next": 43782,
+          "Select_full_join": 0,
+          "Select_range": 0,
+          "Select_scan": 1,
+          "Sort_merge_passes": 1,
+          "Sort_range": 0,
+          "Sort_rows": 22925,
+          "Sort_scan": 1,
+          "bp_read_requests": 883,
+          "bp_disk_reads": 0,
+          "exec_ms": 13.64
+        },
+        {
+          "run": 4,
+          "analyze_ms": 12.0,
+          "analyze_wall_ms": 12.47,
+          "rows": 50.0,
+          "Created_tmp_disk_tables": 0,
+          "Created_tmp_tables": 0,
+          "Handler_read_first": 1,
+          "Handler_read_key": 53,
+          "Handler_read_next": 0,
+          "Handler_read_prev": 0,
+          "Handler_read_rnd": 0,
+          "Handler_read_rnd_next": 43782,
+          "Select_full_join": 0,
+          "Select_range": 0,
+          "Select_scan": 1,
+          "Sort_merge_passes": 1,
+          "Sort_range": 0,
+          "Sort_rows": 22925,
+          "Sort_scan": 1,
+          "bp_read_requests": 883,
+          "bp_disk_reads": 0,
+          "exec_ms": 12.08
         },
         {
           "run": 5,
           "analyze_ms": 12.6,
-          "analyze_wall_ms": 13.16,
+          "analyze_wall_ms": 13.08,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -415,14 +415,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 883,
           "bp_disk_reads": 0,
-          "exec_ms": 12.81
+          "exec_ms": 12.29
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=13570 rows=50) (actual time=12.5..12.6 rows=50 loops=1)\n    -> Nested loop inner join  (cost=13570 rows=47526) (actual time=12.5..12.6 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526) (actual time=12.5..12.5 rows=51 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526) (actual time=0.0128..6.96 rows=22925 loops=1)\n                -> Table scan on l  (cost=4857 rows=47526) (actual time=0.0126..5.46 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=703e-6..716e-6 rows=0.98 loops=51)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=12399 rows=50) (actual time=12.6..12.6 rows=50 loops=1)\n    -> Nested loop inner join  (cost=12399 rows=43396) (actual time=12.6..12.6 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396) (actual time=12.6..12.6 rows=51 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396) (actual time=0.0118..6.68 rows=22925 loops=1)\n                -> Table scan on l  (cost=4444 rows=43396) (actual time=0.0117..5.25 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=651e-6..666e-6 rows=0.98 loops=51)\n",
       "summary": {
-        "run1_ms": 13.1,
-        "median_ms": 12.6,
-        "median_exec_ms": 12.93,
+        "run1_ms": 12.7,
+        "median_ms": 12.25,
+        "median_exec_ms": 12.525,
         "rows": 50.0,
         "Handler_read_key": 53.0,
         "Handler_read_next": 0.0,
@@ -521,8 +521,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 4.03,
-          "analyze_wall_ms": 4.33,
+          "analyze_ms": 1.8,
+          "analyze_wall_ms": 1.93,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -541,12 +541,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7119,
           "bp_disk_reads": 0,
-          "exec_ms": 2.15
+          "exec_ms": 1.61
         },
         {
           "run": 2,
-          "analyze_ms": 1.49,
-          "analyze_wall_ms": 1.71,
+          "analyze_ms": 1.43,
+          "analyze_wall_ms": 1.56,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -565,12 +565,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7119,
           "bp_disk_reads": 0,
-          "exec_ms": 1.88
+          "exec_ms": 1.62
         },
         {
           "run": 3,
-          "analyze_ms": 1.47,
-          "analyze_wall_ms": 1.73,
+          "analyze_ms": 1.45,
+          "analyze_wall_ms": 1.58,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -589,12 +589,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7119,
           "bp_disk_reads": 0,
-          "exec_ms": 1.93
+          "exec_ms": 1.6
         },
         {
           "run": 4,
-          "analyze_ms": 1.46,
-          "analyze_wall_ms": 1.7,
+          "analyze_ms": 1.43,
+          "analyze_wall_ms": 1.56,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -613,12 +613,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7119,
           "bp_disk_reads": 0,
-          "exec_ms": 1.87
+          "exec_ms": 1.6
         },
         {
           "run": 5,
-          "analyze_ms": 1.46,
-          "analyze_wall_ms": 1.7,
+          "analyze_ms": 1.45,
+          "analyze_wall_ms": 1.58,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -637,14 +637,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 7119,
           "bp_disk_reads": 0,
-          "exec_ms": 1.95
+          "exec_ms": 1.58
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.933..1.46 rows=19 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.933..1.46 rows=19 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.875..0.906 rows=872 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.054..0.763 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0537..0.711 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1) (actual time=591e-6..591e-6 rows=0.0218 loops=872)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.931..1.45 rows=19 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.931..1.45 rows=19 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.876..0.906 rows=872 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0585..0.766 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0582..0.713 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1) (actual time=577e-6..577e-6 rows=0.0218 loops=872)\n",
       "summary": {
-        "run1_ms": 4.03,
-        "median_ms": 1.465,
-        "median_exec_ms": 1.905,
+        "run1_ms": 1.8,
+        "median_ms": 1.44,
+        "median_exec_ms": 1.6,
         "rows": 19.0,
         "Handler_read_key": 875.0,
         "Handler_read_next": 1491.0,
@@ -727,8 +727,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 5.41,
-          "analyze_wall_ms": 5.66,
+          "analyze_ms": 5.27,
+          "analyze_wall_ms": 5.89,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -747,12 +747,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 12759,
           "bp_disk_reads": 0,
-          "exec_ms": 5.08
+          "exec_ms": 4.71
         },
         {
           "run": 2,
-          "analyze_ms": 5.22,
-          "analyze_wall_ms": 5.49,
+          "analyze_ms": 5.21,
+          "analyze_wall_ms": 5.45,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -771,35 +771,11 @@
           "Sort_scan": 1,
           "bp_read_requests": 12759,
           "bp_disk_reads": 0,
-          "exec_ms": 5.06
+          "exec_ms": 4.62
         },
         {
           "run": 3,
-          "analyze_ms": 5.16,
-          "analyze_wall_ms": 5.42,
-          "rows": 50.0,
-          "Created_tmp_disk_tables": 0,
-          "Created_tmp_tables": 0,
-          "Handler_read_first": 0,
-          "Handler_read_key": 6318,
-          "Handler_read_next": 6316,
-          "Handler_read_prev": 0,
-          "Handler_read_rnd": 0,
-          "Handler_read_rnd_next": 0,
-          "Select_full_join": 0,
-          "Select_range": 0,
-          "Select_scan": 0,
-          "Sort_merge_passes": 0,
-          "Sort_range": 0,
-          "Sort_rows": 50,
-          "Sort_scan": 1,
-          "bp_read_requests": 12759,
-          "bp_disk_reads": 0,
-          "exec_ms": 4.97
-        },
-        {
-          "run": 4,
-          "analyze_ms": 5.18,
+          "analyze_ms": 5.22,
           "analyze_wall_ms": 5.44,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
@@ -819,12 +795,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 12759,
           "bp_disk_reads": 0,
-          "exec_ms": 4.8
+          "exec_ms": 4.65
         },
         {
-          "run": 5,
-          "analyze_ms": 5.18,
-          "analyze_wall_ms": 5.4,
+          "run": 4,
+          "analyze_ms": 5.21,
+          "analyze_wall_ms": 5.35,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -843,14 +819,38 @@
           "Sort_scan": 1,
           "bp_read_requests": 12759,
           "bp_disk_reads": 0,
-          "exec_ms": 5.02
+          "exec_ms": 4.71
+        },
+        {
+          "run": 5,
+          "analyze_ms": 4.88,
+          "analyze_wall_ms": 5.05,
+          "rows": 50.0,
+          "Created_tmp_disk_tables": 0,
+          "Created_tmp_tables": 0,
+          "Handler_read_first": 0,
+          "Handler_read_key": 6318,
+          "Handler_read_next": 6316,
+          "Handler_read_prev": 0,
+          "Handler_read_rnd": 0,
+          "Handler_read_rnd_next": 0,
+          "Select_full_join": 0,
+          "Select_range": 0,
+          "Select_scan": 0,
+          "Sort_merge_passes": 0,
+          "Sort_range": 0,
+          "Sort_rows": 50,
+          "Sort_scan": 1,
+          "bp_read_requests": 12759,
+          "bp_disk_reads": 0,
+          "exec_ms": 4.46
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (actual time=5.18..5.18 rows=50 loops=1)\n    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=5.18..5.18 rows=50 loops=1)\n        -> Stream results  (cost=2846 rows=2105) (actual time=0.0298..4.89 rows=2477 loops=1)\n            -> Nested loop inner join  (cost=2846 rows=2105) (actual time=0.0292..4.44 rows=2477 loops=1)\n                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '10')  (cost=636 rows=6316) (actual time=0.0278..0.468 rows=6316 loops=1)\n                -> Filter: (l.review_score >= 4.80)  (cost=0.25 rows=0.333) (actual time=556e-6..573e-6 rows=0.392 loops=6316)\n                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=465e-6..480e-6 rows=1 loops=6316)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (actual time=4.88..4.88 rows=50 loops=1)\n    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=4.88..4.88 rows=50 loops=1)\n        -> Stream results  (cost=2846 rows=2105) (actual time=0.0315..4.61 rows=2477 loops=1)\n            -> Nested loop inner join  (cost=2846 rows=2105) (actual time=0.0305..4.17 rows=2477 loops=1)\n                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '10')  (cost=636 rows=6316) (actual time=0.0287..0.453 rows=6316 loops=1)\n                -> Filter: (l.review_score >= 4.80)  (cost=0.25 rows=0.333) (actual time=520e-6..536e-6 rows=0.392 loops=6316)\n                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=435e-6..449e-6 rows=1 loops=6316)\n",
       "summary": {
-        "run1_ms": 5.41,
-        "median_ms": 5.18,
-        "median_exec_ms": 4.995,
+        "run1_ms": 5.27,
+        "median_ms": 5.21,
+        "median_exec_ms": 4.635,
         "rows": 50.0,
         "Handler_read_key": 6318.0,
         "Handler_read_next": 6316.0,
@@ -948,8 +948,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 0.397,
-          "analyze_wall_ms": 0.64,
+          "analyze_ms": 0.357,
+          "analyze_wall_ms": 0.49,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -968,12 +968,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1060,
           "bp_disk_reads": 0,
-          "exec_ms": 0.63
+          "exec_ms": 0.44
         },
         {
           "run": 2,
-          "analyze_ms": 0.373,
-          "analyze_wall_ms": 0.63,
+          "analyze_ms": 0.338,
+          "analyze_wall_ms": 0.49,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -992,12 +992,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1060,
           "bp_disk_reads": 0,
-          "exec_ms": 0.64
+          "exec_ms": 0.42
         },
         {
           "run": 3,
-          "analyze_ms": 0.375,
-          "analyze_wall_ms": 0.65,
+          "analyze_ms": 0.338,
+          "analyze_wall_ms": 0.46,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1016,12 +1016,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1060,
           "bp_disk_reads": 0,
-          "exec_ms": 0.63
+          "exec_ms": 0.42
         },
         {
           "run": 4,
-          "analyze_ms": 0.373,
-          "analyze_wall_ms": 0.69,
+          "analyze_ms": 0.338,
+          "analyze_wall_ms": 0.46,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1040,12 +1040,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1060,
           "bp_disk_reads": 0,
-          "exec_ms": 0.7
+          "exec_ms": 0.44
         },
         {
           "run": 5,
-          "analyze_ms": 0.373,
-          "analyze_wall_ms": 0.64,
+          "analyze_ms": 0.353,
+          "analyze_wall_ms": 0.47,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1064,14 +1064,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 1060,
           "bp_disk_reads": 0,
-          "exec_ms": 0.69
+          "exec_ms": 0.42
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (actual time=0.372..0.373 rows=6 loops=1)\n    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=0.372..0.372 rows=6 loops=1)\n        -> Stream results  (cost=231 rows=25.6) (actual time=0.0224..0.371 rows=6 loops=1)\n            -> Nested loop inner join  (cost=231 rows=25.6) (actual time=0.022..0.369 rows=6 loops=1)\n                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '88')  (cost=51.7 rows=511) (actual time=0.017..0.0398 rows=511 loops=1)\n                -> Filter: ((l.neighbourhood_id = '238') and (l.review_score >= 4.80))  (cost=0.25 rows=0.05) (actual time=599e-6..600e-6 rows=0.0117 loops=511)\n                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=501e-6..518e-6 rows=1 loops=511)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (actual time=0.353..0.353 rows=6 loops=1)\n    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=0.353..0.353 rows=6 loops=1)\n        -> Stream results  (cost=231 rows=25.6) (actual time=0.0206..0.351 rows=6 loops=1)\n            -> Nested loop inner join  (cost=231 rows=25.6) (actual time=0.0202..0.35 rows=6 loops=1)\n                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '88')  (cost=51.7 rows=511) (actual time=0.0158..0.0367 rows=511 loops=1)\n                -> Filter: ((l.neighbourhood_id = '238') and (l.review_score >= 4.80))  (cost=0.25 rows=0.05) (actual time=567e-6..567e-6 rows=0.0117 loops=511)\n                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=476e-6..490e-6 rows=1 loops=511)\n",
       "summary": {
-        "run1_ms": 0.397,
-        "median_ms": 0.373,
-        "median_exec_ms": 0.665,
+        "run1_ms": 0.357,
+        "median_ms": 0.338,
+        "median_exec_ms": 0.42,
         "rows": 6.0,
         "Handler_read_key": 514.0,
         "Handler_read_next": 511.0,
@@ -1154,8 +1154,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 0.484,
-          "analyze_wall_ms": 0.67,
+          "analyze_ms": 0.449,
+          "analyze_wall_ms": 0.56,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1174,12 +1174,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1052,
           "bp_disk_reads": 0,
-          "exec_ms": 0.88
+          "exec_ms": 0.69
         },
         {
           "run": 2,
-          "analyze_ms": 0.481,
-          "analyze_wall_ms": 0.73,
+          "analyze_ms": 0.441,
+          "analyze_wall_ms": 0.57,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1198,12 +1198,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1052,
           "bp_disk_reads": 0,
-          "exec_ms": 1.03
+          "exec_ms": 0.7
         },
         {
           "run": 3,
-          "analyze_ms": 0.479,
-          "analyze_wall_ms": 0.7,
+          "analyze_ms": 0.445,
+          "analyze_wall_ms": 0.56,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1222,12 +1222,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1052,
           "bp_disk_reads": 0,
-          "exec_ms": 1.19
+          "exec_ms": 0.67
         },
         {
           "run": 4,
-          "analyze_ms": 0.48,
-          "analyze_wall_ms": 0.72,
+          "analyze_ms": 0.46,
+          "analyze_wall_ms": 0.57,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1246,12 +1246,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1052,
           "bp_disk_reads": 0,
-          "exec_ms": 1.17
+          "exec_ms": 0.7
         },
         {
           "run": 5,
-          "analyze_ms": 0.479,
-          "analyze_wall_ms": 0.69,
+          "analyze_ms": 0.449,
+          "analyze_wall_ms": 0.56,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1270,14 +1270,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 1052,
           "bp_disk_reads": 0,
-          "exec_ms": 1.15
+          "exec_ms": 0.67
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (actual time=0.477..0.479 rows=50 loops=1)\n    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=0.476..0.478 rows=50 loops=1)\n        -> Stream results  (cost=231 rows=170) (actual time=0.0191..0.436 rows=312 loops=1)\n            -> Nested loop inner join  (cost=231 rows=170) (actual time=0.0187..0.379 rows=312 loops=1)\n                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '88')  (cost=51.7 rows=511) (actual time=0.0165..0.0392 rows=511 loops=1)\n                -> Filter: (l.review_score >= 4.80)  (cost=0.25 rows=0.333) (actual time=576e-6..603e-6 rows=0.611 loops=511)\n                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=491e-6..506e-6 rows=1 loops=511)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (actual time=0.447..0.449 rows=50 loops=1)\n    -> Sort: l.review_score DESC, l.price, limit input to 50 row(s) per chunk  (actual time=0.447..0.448 rows=50 loops=1)\n        -> Stream results  (cost=231 rows=170) (actual time=0.019..0.407 rows=312 loops=1)\n            -> Nested loop inner join  (cost=231 rows=170) (actual time=0.0187..0.354 rows=312 loops=1)\n                -> Covering index lookup on la using idx_amenity_listing (amenity_id = '88')  (cost=51.7 rows=511) (actual time=0.0168..0.0371 rows=511 loops=1)\n                -> Filter: (l.review_score >= 4.80)  (cost=0.25 rows=0.333) (actual time=537e-6..562e-6 rows=0.611 loops=511)\n                    -> Single-row index lookup on l using PRIMARY (listing_id = la.listing_id)  (cost=0.25 rows=1) (actual time=458e-6..471e-6 rows=1 loops=511)\n",
       "summary": {
-        "run1_ms": 0.484,
-        "median_ms": 0.479,
-        "median_exec_ms": 1.16,
+        "run1_ms": 0.449,
+        "median_ms": 0.447,
+        "median_exec_ms": 0.685,
         "rows": 50.0,
         "Handler_read_key": 513.0,
         "Handler_read_next": 511.0,
@@ -1375,8 +1375,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 0.976,
-          "analyze_wall_ms": 1.22,
+          "analyze_ms": 0.931,
+          "analyze_wall_ms": 1.07,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1395,12 +1395,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4645,
           "bp_disk_reads": 0,
-          "exec_ms": 1.66
+          "exec_ms": 1.15
         },
         {
           "run": 2,
-          "analyze_ms": 0.94,
-          "analyze_wall_ms": 1.18,
+          "analyze_ms": 0.867,
+          "analyze_wall_ms": 1.01,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1419,12 +1419,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4645,
           "bp_disk_reads": 0,
-          "exec_ms": 1.67
+          "exec_ms": 1.14
         },
         {
           "run": 3,
-          "analyze_ms": 0.918,
-          "analyze_wall_ms": 1.16,
+          "analyze_ms": 0.888,
+          "analyze_wall_ms": 1.04,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1443,12 +1443,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4645,
           "bp_disk_reads": 0,
-          "exec_ms": 1.63
+          "exec_ms": 1.18
         },
         {
           "run": 4,
-          "analyze_ms": 0.909,
-          "analyze_wall_ms": 1.16,
+          "analyze_ms": 0.871,
+          "analyze_wall_ms": 1.01,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1467,12 +1467,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 4645,
           "bp_disk_reads": 0,
-          "exec_ms": 1.63
+          "exec_ms": 1.21
         },
         {
           "run": 5,
-          "analyze_ms": 0.904,
-          "analyze_wall_ms": 1.16,
+          "analyze_ms": 0.868,
+          "analyze_wall_ms": 1.01,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1491,14 +1491,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 4645,
           "bp_disk_reads": 0,
-          "exec_ms": 1.66
+          "exec_ms": 1.17
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.866..0.904 rows=50 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.866..0.903 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.865..0.865 rows=52 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0538..0.753 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0535..0.702 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=629e-6..643e-6 rows=0.962 loops=52)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.831..0.868 rows=50 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.831..0.866 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.83..0.831 rows=52 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.05..0.723 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0498..0.675 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=603e-6..619e-6 rows=0.962 loops=52)\n",
       "summary": {
-        "run1_ms": 0.976,
-        "median_ms": 0.913,
-        "median_exec_ms": 1.645,
+        "run1_ms": 0.931,
+        "median_ms": 0.869,
+        "median_exec_ms": 1.175,
         "rows": 50.0,
         "Handler_read_key": 55.0,
         "Handler_read_next": 1491.0,
@@ -1528,7 +1528,7 @@
       },
       "sql": "SELECT l.listing_id, l.name, l.room_type, l.review_score, l.price\nFROM amenity a\nJOIN listing_amenity la ON la.amenity_id = a.amenity_id\nJOIN listing l          ON l.listing_id = la.listing_id\nWHERE a.amenity_name = %(amenity)s\n  AND l.review_score >= %(min_score)s\nORDER BY l.review_score DESC, l.price\nLIMIT %(limit)s",
       "estimate": {
-        "query_cost": 10400.99,
+        "query_cost": 9506.21,
         "tables": [
           {
             "table_name": "a",
@@ -1550,8 +1550,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 47526,
-            "rows_produced_per_join": 15840,
+            "rows_examined_per_scan": 43396,
+            "rows_produced_per_join": 14463,
             "filtered": "33.33",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`l`.`review_score` >= 4.80)"
@@ -1566,7 +1566,7 @@
             ],
             "key_length": "10",
             "rows_examined_per_scan": 1,
-            "rows_produced_per_join": 15840,
+            "rows_produced_per_join": 14463,
             "filtered": "100.00",
             "using_index": true,
             "attached_condition": null
@@ -1575,12 +1575,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 50 row(s)  (cost=13570 rows=50)\n    -> Nested loop inner join  (cost=13570 rows=47526)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526)\n                -> Table scan on l  (cost=4857 rows=47526)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1)\n",
+      "plan_tree": "-> Limit: 50 row(s)  (cost=12399 rows=50)\n    -> Nested loop inner join  (cost=12399 rows=43396)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396)\n                -> Table scan on l  (cost=4444 rows=43396)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 12.9,
-          "analyze_wall_ms": 13.49,
+          "analyze_ms": 12.5,
+          "analyze_wall_ms": 13.28,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1599,12 +1599,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 867,
           "bp_disk_reads": 0,
-          "exec_ms": 13.4
+          "exec_ms": 12.18
         },
         {
           "run": 2,
-          "analyze_ms": 13.1,
-          "analyze_wall_ms": 13.78,
+          "analyze_ms": 12.5,
+          "analyze_wall_ms": 13.02,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1623,12 +1623,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 867,
           "bp_disk_reads": 0,
-          "exec_ms": 12.97
+          "exec_ms": 12.85
         },
         {
           "run": 3,
-          "analyze_ms": 13.2,
-          "analyze_wall_ms": 13.79,
+          "analyze_ms": 12.2,
+          "analyze_wall_ms": 12.66,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1647,12 +1647,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 867,
           "bp_disk_reads": 0,
-          "exec_ms": 13.84
+          "exec_ms": 13.34
         },
         {
           "run": 4,
-          "analyze_ms": 13.0,
-          "analyze_wall_ms": 13.62,
+          "analyze_ms": 12.1,
+          "analyze_wall_ms": 12.52,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1671,12 +1671,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 867,
           "bp_disk_reads": 0,
-          "exec_ms": 13.12
+          "exec_ms": 11.89
         },
         {
           "run": 5,
-          "analyze_ms": 13.2,
-          "analyze_wall_ms": 13.88,
+          "analyze_ms": 12.6,
+          "analyze_wall_ms": 13.11,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1695,14 +1695,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 867,
           "bp_disk_reads": 0,
-          "exec_ms": 12.82
+          "exec_ms": 12.23
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=13570 rows=50) (actual time=13.1..13.2 rows=50 loops=1)\n    -> Nested loop inner join  (cost=13570 rows=47526) (actual time=13.1..13.2 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526) (actual time=13.1..13.1 rows=51 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526) (actual time=0.0145..7.17 rows=22925 loops=1)\n                -> Table scan on l  (cost=4857 rows=47526) (actual time=0.0141..5.68 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=792e-6..810e-6 rows=0.98 loops=51)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=12399 rows=50) (actual time=12.6..12.6 rows=50 loops=1)\n    -> Nested loop inner join  (cost=12399 rows=43396) (actual time=12.6..12.6 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396) (actual time=12.6..12.6 rows=51 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396) (actual time=0.0113..6.85 rows=22925 loops=1)\n                -> Table scan on l  (cost=4444 rows=43396) (actual time=0.0112..5.42 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '69')  (cost=0.25 rows=1) (actual time=645e-6..663e-6 rows=0.98 loops=51)\n",
       "summary": {
-        "run1_ms": 12.9,
-        "median_ms": 13.15,
-        "median_exec_ms": 13.045,
+        "run1_ms": 12.5,
+        "median_ms": 12.35,
+        "median_exec_ms": 12.54,
         "rows": 50.0,
         "Handler_read_key": 53.0,
         "Handler_read_next": 0.0,
@@ -1800,8 +1800,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 2.02,
-          "analyze_wall_ms": 2.25,
+          "analyze_ms": 1.73,
+          "analyze_wall_ms": 1.87,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1820,12 +1820,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7107,
           "bp_disk_reads": 0,
-          "exec_ms": 2.01
+          "exec_ms": 1.56
         },
         {
           "run": 2,
-          "analyze_ms": 1.52,
-          "analyze_wall_ms": 1.82,
+          "analyze_ms": 1.43,
+          "analyze_wall_ms": 1.56,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1844,12 +1844,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7107,
           "bp_disk_reads": 0,
-          "exec_ms": 2.02
+          "exec_ms": 1.56
         },
         {
           "run": 3,
-          "analyze_ms": 1.48,
-          "analyze_wall_ms": 1.73,
+          "analyze_ms": 1.41,
+          "analyze_wall_ms": 1.55,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1868,12 +1868,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7107,
           "bp_disk_reads": 0,
-          "exec_ms": 1.88
+          "exec_ms": 1.57
         },
         {
           "run": 4,
-          "analyze_ms": 1.49,
-          "analyze_wall_ms": 1.68,
+          "analyze_ms": 1.42,
+          "analyze_wall_ms": 1.58,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1892,12 +1892,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7107,
           "bp_disk_reads": 0,
-          "exec_ms": 1.93
+          "exec_ms": 1.6
         },
         {
           "run": 5,
-          "analyze_ms": 1.48,
-          "analyze_wall_ms": 1.74,
+          "analyze_ms": 1.42,
+          "analyze_wall_ms": 1.55,
           "rows": 19.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -1916,14 +1916,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 7107,
           "bp_disk_reads": 0,
-          "exec_ms": 1.96
+          "exec_ms": 1.56
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.945..1.48 rows=19 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.945..1.48 rows=19 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.887..0.917 rows=872 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0548..0.776 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0544..0.725 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1) (actual time=603e-6..603e-6 rows=0.0218 loops=872)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=0.912..1.42 rows=19 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=0.912..1.42 rows=19 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.857..0.886 rows=872 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.05..0.748 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0497..0.698 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1) (actual time=567e-6..568e-6 rows=0.0218 loops=872)\n",
       "summary": {
-        "run1_ms": 2.02,
-        "median_ms": 1.485,
-        "median_exec_ms": 1.945,
+        "run1_ms": 1.73,
+        "median_ms": 1.42,
+        "median_exec_ms": 1.565,
         "rows": 19.0,
         "Handler_read_key": 875.0,
         "Handler_read_next": 1491.0,
@@ -1953,7 +1953,7 @@
       },
       "sql": "SELECT l.listing_id, l.name, l.room_type, l.review_score, l.price\nFROM amenity a\nJOIN listing_amenity la ON la.amenity_id = a.amenity_id\nJOIN listing l          ON l.listing_id = la.listing_id\nWHERE a.amenity_name = %(amenity)s\n  AND l.review_score >= %(min_score)s\nORDER BY l.review_score DESC, l.price\nLIMIT %(limit)s",
       "estimate": {
-        "query_cost": 10400.99,
+        "query_cost": 9506.21,
         "tables": [
           {
             "table_name": "a",
@@ -1975,8 +1975,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 47526,
-            "rows_produced_per_join": 15840,
+            "rows_examined_per_scan": 43396,
+            "rows_produced_per_join": 14463,
             "filtered": "33.33",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`l`.`review_score` >= 4.80)"
@@ -1991,7 +1991,7 @@
             ],
             "key_length": "10",
             "rows_examined_per_scan": 1,
-            "rows_produced_per_join": 15840,
+            "rows_produced_per_join": 14463,
             "filtered": "100.00",
             "using_index": true,
             "attached_condition": null
@@ -2000,12 +2000,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 50 row(s)  (cost=13570 rows=50)\n    -> Nested loop inner join  (cost=13570 rows=47526)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526)\n                -> Table scan on l  (cost=4857 rows=47526)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1)\n",
+      "plan_tree": "-> Limit: 50 row(s)  (cost=12399 rows=50)\n    -> Nested loop inner join  (cost=12399 rows=43396)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396)\n                -> Table scan on l  (cost=4444 rows=43396)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 14.8,
-          "analyze_wall_ms": 15.43,
+          "analyze_ms": 13.0,
+          "analyze_wall_ms": 13.83,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2024,12 +2024,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1984,
           "bp_disk_reads": 0,
-          "exec_ms": 13.68
+          "exec_ms": 12.09
         },
         {
           "run": 2,
-          "analyze_ms": 13.0,
-          "analyze_wall_ms": 13.68,
+          "analyze_ms": 12.6,
+          "analyze_wall_ms": 13.14,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2046,14 +2046,14 @@
           "Sort_range": 0,
           "Sort_rows": 22925,
           "Sort_scan": 1,
-          "bp_read_requests": 1984,
+          "bp_read_requests": 1985,
           "bp_disk_reads": 0,
-          "exec_ms": 13.5
+          "exec_ms": 13.06
         },
         {
           "run": 3,
-          "analyze_ms": 13.1,
-          "analyze_wall_ms": 13.72,
+          "analyze_ms": 12.5,
+          "analyze_wall_ms": 12.97,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2072,12 +2072,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1984,
           "bp_disk_reads": 0,
-          "exec_ms": 13.34
+          "exec_ms": 13.25
         },
         {
           "run": 4,
           "analyze_ms": 13.0,
-          "analyze_wall_ms": 13.68,
+          "analyze_wall_ms": 13.47,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2096,12 +2096,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 1984,
           "bp_disk_reads": 0,
-          "exec_ms": 13.32
+          "exec_ms": 12.79
         },
         {
           "run": 5,
-          "analyze_ms": 13.0,
-          "analyze_wall_ms": 13.58,
+          "analyze_ms": 13.3,
+          "analyze_wall_ms": 13.71,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2120,14 +2120,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 1984,
           "bp_disk_reads": 0,
-          "exec_ms": 13.24
+          "exec_ms": 12.81
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=13570 rows=50) (actual time=12.7..13 rows=50 loops=1)\n    -> Nested loop inner join  (cost=13570 rows=47526) (actual time=12.7..13 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526) (actual time=12.7..12.7 rows=423 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526) (actual time=0.013..7 rows=22925 loops=1)\n                -> Table scan on l  (cost=4857 rows=47526) (actual time=0.0129..5.5 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1) (actual time=557e-6..559e-6 rows=0.118 loops=423)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=12399 rows=50) (actual time=13..13.3 rows=50 loops=1)\n    -> Nested loop inner join  (cost=12399 rows=43396) (actual time=13..13.3 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396) (actual time=13..13 rows=423 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396) (actual time=0.0121..7.12 rows=22925 loops=1)\n                -> Table scan on l  (cost=4444 rows=43396) (actual time=0.0119..5.64 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '10')  (cost=0.25 rows=1) (actual time=518e-6..520e-6 rows=0.118 loops=423)\n",
       "summary": {
-        "run1_ms": 14.8,
-        "median_ms": 13.0,
-        "median_exec_ms": 13.33,
+        "run1_ms": 13.0,
+        "median_ms": 12.8,
+        "median_exec_ms": 12.935,
         "rows": 50.0,
         "Handler_read_key": 425.0,
         "Handler_read_next": 0.0,
@@ -2225,8 +2225,8 @@
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 2.16,
-          "analyze_wall_ms": 2.4,
+          "analyze_ms": 1.69,
+          "analyze_wall_ms": 1.84,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2245,12 +2245,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7105,
           "bp_disk_reads": 0,
-          "exec_ms": 1.79
+          "exec_ms": 1.47
         },
         {
           "run": 2,
-          "analyze_ms": 1.48,
-          "analyze_wall_ms": 1.78,
+          "analyze_ms": 1.36,
+          "analyze_wall_ms": 1.49,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2269,12 +2269,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7105,
           "bp_disk_reads": 0,
-          "exec_ms": 1.82
+          "exec_ms": 1.45
         },
         {
           "run": 3,
-          "analyze_ms": 1.48,
-          "analyze_wall_ms": 1.91,
+          "analyze_ms": 1.39,
+          "analyze_wall_ms": 1.52,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2293,12 +2293,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7105,
           "bp_disk_reads": 0,
-          "exec_ms": 1.66
+          "exec_ms": 1.46
         },
         {
           "run": 4,
-          "analyze_ms": 1.48,
-          "analyze_wall_ms": 1.78,
+          "analyze_ms": 1.41,
+          "analyze_wall_ms": 1.53,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2317,12 +2317,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 7105,
           "bp_disk_reads": 0,
-          "exec_ms": 1.71
+          "exec_ms": 1.47
         },
         {
           "run": 5,
-          "analyze_ms": 1.44,
-          "analyze_wall_ms": 1.63,
+          "analyze_ms": 1.41,
+          "analyze_wall_ms": 1.53,
           "rows": 6.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2341,14 +2341,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 7105,
           "bp_disk_reads": 0,
-          "exec_ms": 1.71
+          "exec_ms": 1.47
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=1.1..1.44 rows=6 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=1.1..1.44 rows=6 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.874..0.902 rows=872 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0542..0.762 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.054..0.713 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1) (actual time=568e-6..568e-6 rows=0.00688 loops=872)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=636 rows=50) (actual time=1.07..1.41 rows=6 loops=1)\n    -> Nested loop inner join  (cost=636 rows=1491) (actual time=1.07..1.41 rows=6 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=362 rows=1491) (actual time=0.857..0.887 rows=872 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=362 rows=1491) (actual time=0.0498..0.748 rows=872 loops=1)\n                -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0495..0.698 rows=1491 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1) (actual time=550e-6..550e-6 rows=0.00688 loops=872)\n",
       "summary": {
-        "run1_ms": 2.16,
-        "median_ms": 1.48,
-        "median_exec_ms": 1.71,
+        "run1_ms": 1.69,
+        "median_ms": 1.4,
+        "median_exec_ms": 1.465,
         "rows": 6.0,
         "Handler_read_key": 875.0,
         "Handler_read_next": 1491.0,
@@ -2378,7 +2378,7 @@
       },
       "sql": "SELECT l.listing_id, l.name, l.room_type, l.review_score, l.price\nFROM amenity a\nJOIN listing_amenity la ON la.amenity_id = a.amenity_id\nJOIN listing l          ON l.listing_id = la.listing_id\nWHERE a.amenity_name = %(amenity)s\n  AND l.review_score >= %(min_score)s\nORDER BY l.review_score DESC, l.price\nLIMIT %(limit)s",
       "estimate": {
-        "query_cost": 10400.99,
+        "query_cost": 9506.21,
         "tables": [
           {
             "table_name": "a",
@@ -2400,8 +2400,8 @@
             "key": null,
             "used_key_parts": null,
             "key_length": null,
-            "rows_examined_per_scan": 47526,
-            "rows_produced_per_join": 15840,
+            "rows_examined_per_scan": 43396,
+            "rows_produced_per_join": 14463,
             "filtered": "33.33",
             "using_index": null,
             "attached_condition": "(`airbnb_la`.`l`.`review_score` >= 4.80)"
@@ -2416,7 +2416,7 @@
             ],
             "key_length": "10",
             "rows_examined_per_scan": 1,
-            "rows_produced_per_join": 15840,
+            "rows_produced_per_join": 14463,
             "filtered": "100.00",
             "using_index": true,
             "attached_condition": null
@@ -2425,12 +2425,12 @@
         "using_filesort": true,
         "using_temporary_table": false
       },
-      "plan_tree": "-> Limit: 50 row(s)  (cost=13570 rows=50)\n    -> Nested loop inner join  (cost=13570 rows=47526)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526)\n                -> Table scan on l  (cost=4857 rows=47526)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1)\n",
+      "plan_tree": "-> Limit: 50 row(s)  (cost=12399 rows=50)\n    -> Nested loop inner join  (cost=12399 rows=43396)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396)\n                -> Table scan on l  (cost=4444 rows=43396)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1)\n",
       "runs": [
         {
           "run": 1,
-          "analyze_ms": 26.9,
-          "analyze_wall_ms": 27.59,
+          "analyze_ms": 18.4,
+          "analyze_wall_ms": 19.3,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2449,12 +2449,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 19891,
           "bp_disk_reads": 0,
-          "exec_ms": 18.72
+          "exec_ms": 17.2
         },
         {
           "run": 2,
-          "analyze_ms": 56.9,
-          "analyze_wall_ms": 58.0,
+          "analyze_ms": 18.0,
+          "analyze_wall_ms": 18.62,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2473,12 +2473,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 19891,
           "bp_disk_reads": 0,
-          "exec_ms": 86.18
+          "exec_ms": 18.06
         },
         {
           "run": 3,
-          "analyze_ms": 38.6,
-          "analyze_wall_ms": 39.87,
+          "analyze_ms": 17.7,
+          "analyze_wall_ms": 18.2,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2497,12 +2497,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 19891,
           "bp_disk_reads": 0,
-          "exec_ms": 22.98
+          "exec_ms": 17.84
         },
         {
           "run": 4,
-          "analyze_ms": 20.3,
-          "analyze_wall_ms": 21.11,
+          "analyze_ms": 17.2,
+          "analyze_wall_ms": 17.78,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2521,12 +2521,12 @@
           "Sort_scan": 1,
           "bp_read_requests": 19891,
           "bp_disk_reads": 0,
-          "exec_ms": 19.3
+          "exec_ms": 18.28
         },
         {
           "run": 5,
-          "analyze_ms": 19.5,
-          "analyze_wall_ms": 20.21,
+          "analyze_ms": 17.7,
+          "analyze_wall_ms": 18.24,
           "rows": 50.0,
           "Created_tmp_disk_tables": 0,
           "Created_tmp_tables": 0,
@@ -2545,14 +2545,14 @@
           "Sort_scan": 1,
           "bp_read_requests": 19891,
           "bp_disk_reads": 0,
-          "exec_ms": 21.32
+          "exec_ms": 17.05
         }
       ],
-      "explain_analyze": "-> Limit: 50 row(s)  (cost=13570 rows=50) (actual time=13.7..19.5 rows=50 loops=1)\n    -> Nested loop inner join  (cost=13570 rows=47526) (actual time=13.7..19.5 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4857 rows=47526) (actual time=13.5..13.8 rows=6390 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4857 rows=47526) (actual time=0.0158..7.27 rows=22925 loops=1)\n                -> Table scan on l  (cost=4857 rows=47526) (actual time=0.0155..5.74 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1) (actual time=845e-6..845e-6 rows=0.00782 loops=6390)\n",
+      "explain_analyze": "-> Limit: 50 row(s)  (cost=12399 rows=50) (actual time=13..17.7 rows=50 loops=1)\n    -> Nested loop inner join  (cost=12399 rows=43396) (actual time=13..17.7 rows=50 loops=1)\n        -> Sort: l.review_score DESC, l.price  (cost=4444 rows=43396) (actual time=12.9..13.2 rows=6390 loops=1)\n            -> Filter: (l.review_score >= 4.80)  (cost=4444 rows=43396) (actual time=0.0151..7.03 rows=22925 loops=1)\n                -> Table scan on l  (cost=4444 rows=43396) (actual time=0.0146..5.55 rows=43781 loops=1)\n        -> Single-row covering index lookup on la using PRIMARY (listing_id = l.listing_id, amenity_id = '88')  (cost=0.25 rows=1) (actual time=669e-6..669e-6 rows=0.00782 loops=6390)\n",
       "summary": {
-        "run1_ms": 26.9,
-        "median_ms": 29.45,
-        "median_exec_ms": 22.15,
+        "run1_ms": 18.4,
+        "median_ms": 17.7,
+        "median_exec_ms": 17.95,
         "rows": 50.0,
         "Handler_read_key": 6392.0,
         "Handler_read_next": 0.0,

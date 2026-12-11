@@ -1,0 +1,31 @@
+{
+  "snapshot_date": "2026-09-14",
+  "license": "Inside Airbnb, CC BY 4.0 (attribution required)",
+  "created_utc": "2026-12-01T22:48:14.826732+00:00",
+  "files": {
+    "listings.csv.gz": {
+      "url": "https://data.insideairbnb.com/united-states/ca/los-angeles/2026-09-14/data/listings.csv.gz",
+      "bytes": 26795298,
+      "sha256": "83de2cb0188c058a839cc0533bef3d2725b59c51ac7e83c049dc2e2c69edf1bf",
+      "raw_rows": 43781
+    },
+    "calendar.csv.gz": {
+      "url": "https://data.insideairbnb.com/united-states/ca/los-angeles/2026-09-14/data/calendar.csv.gz",
+      "bytes": 38613443,
+      "sha256": "7dc739fd1e2b1bd03157a178c8476fafaf5a1ace6e50f1cb8e9e4739f257fe37",
+      "raw_rows": 15980081
+    },
+    "reviews.csv.gz": {
+      "url": "https://data.insideairbnb.com/united-states/ca/los-angeles/2026-09-14/data/reviews.csv.gz",
+      "bytes": 207195556,
+      "sha256": "37dab84f012073b65d136a860c05cb0805240b8dd45568b00696a158b9627593",
+      "raw_rows": 1890200
+    },
+    "neighbourhoods.csv": {
+      "url": "https://data.insideairbnb.com/united-states/ca/los-angeles/2026-09-14/visualisations/neighbourhoods.csv",
+      "bytes": 8392,
+      "sha256": "31aa09f2b636c90963c7e0fa5c0cc3a34a48bd3e5b655f2c01f23b400a8c7b66",
+      "raw_rows": 270
+    }
+  }
+}

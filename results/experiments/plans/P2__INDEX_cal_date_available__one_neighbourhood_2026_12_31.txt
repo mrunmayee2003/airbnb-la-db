@@ -19,8 +19,8 @@ GROUP BY n.name
 
 -- EXPLAIN ANALYZE (last run)
 -> Group aggregate: count(0)  (cost=706 rows=1) (actual time=1.44..1.44 rows=1 loops=1)
-    -> Nested loop inner join  (cost=672 rows=149) (actual time=0.0126..1.42 rows=882 loops=1)
-        -> Covering index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=150 rows=1491) (actual time=0.0112..0.119 rows=1491 loops=1)
-        -> Filter: (c.available = 1)  (cost=0.25 rows=0.1) (actual time=787e-6..813e-6 rows=0.592 loops=1491)
-            -> Single-row index lookup on c using PRIMARY (listing_id = l.listing_id, cal_date = DATE'2026-12-31')  (cost=0.25 rows=1) (actual time=711e-6..727e-6 rows=1 loops=1491)
+    -> Nested loop inner join  (cost=672 rows=149) (actual time=0.0127..1.43 rows=882 loops=1)
+        -> Covering index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=150 rows=1491) (actual time=0.0113..0.117 rows=1491 loops=1)
+        -> Filter: (c.available = 1)  (cost=0.25 rows=0.1) (actual time=792e-6..818e-6 rows=0.592 loops=1491)
+            -> Single-row index lookup on c using PRIMARY (listing_id = l.listing_id, cal_date = DATE'2026-12-31')  (cost=0.25 rows=1) (actual time=717e-6..732e-6 rows=1 loops=1491)
 

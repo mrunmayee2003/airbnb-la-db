@@ -23,12 +23,12 @@ LIMIT %(limit)s
 
 
 -- EXPLAIN ANALYZE (last run)
--> Limit: 25 row(s)  (actual time=2.22..2.22 rows=25 loops=1)
-    -> Sort: `(c.price is null)`, c.price, limit input to 25 row(s) per chunk  (actual time=2.22..2.22 rows=25 loops=1)
-        -> Stream results  (cost=536 rows=49.7) (actual time=0.0528..2.14 rows=736 loops=1)
-            -> Nested loop inner join  (cost=536 rows=49.7) (actual time=0.0522..1.99 rows=736 loops=1)
-                -> Filter: (l.accommodates >= 2)  (cost=362 rows=497) (actual time=0.0497..0.753 rows=1421 loops=1)
-                    -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0494..0.706 rows=1491 loops=1)
-                -> Filter: (c.available = 1)  (cost=0.25 rows=0.1) (actual time=790e-6..812e-6 rows=0.518 loops=1421)
-                    -> Single-row index lookup on c using PRIMARY (listing_id = l.listing_id, cal_date = DATE'2026-10-16')  (cost=0.25 rows=1) (actual time=715e-6..729e-6 rows=1 loops=1421)
+-> Limit: 25 row(s)  (actual time=2.15..2.15 rows=25 loops=1)
+    -> Sort: `(c.price is null)`, c.price, limit input to 25 row(s) per chunk  (actual time=2.15..2.15 rows=25 loops=1)
+        -> Stream results  (cost=536 rows=49.7) (actual time=0.0539..2.07 rows=736 loops=1)
+            -> Nested loop inner join  (cost=536 rows=49.7) (actual time=0.0532..1.92 rows=736 loops=1)
+                -> Filter: (l.accommodates >= 2)  (cost=362 rows=497) (actual time=0.0507..0.723 rows=1421 loops=1)
+                    -> Index lookup on l using fk_listing_nbhd (neighbourhood_id = '238')  (cost=362 rows=1491) (actual time=0.0502..0.681 rows=1491 loops=1)
+                -> Filter: (c.available = 1)  (cost=0.25 rows=0.1) (actual time=767e-6..789e-6 rows=0.518 loops=1421)
+                    -> Single-row index lookup on c using PRIMARY (listing_id = l.listing_id, cal_date = DATE'2026-10-16')  (cost=0.25 rows=1) (actual time=695e-6..710e-6 rows=1 loops=1421)
 
