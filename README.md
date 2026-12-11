@@ -87,6 +87,7 @@ Protocol for every configuration: change the physical design → `ANALYZE TABLE`
 | W | all Q1–Q7 | baseline | default parameters |
 | P1 | available nights in a date window, `ORDER BY price LIMIT 100` | none · `(cal_date)` · `(price)` · `(cal_date, price)` · `(price, cal_date)` | window = 1, 7, 30, 90 nights |
 | P2 | Q4b (one neighbourhood) and Q4 (all) | none · `(cal_date)` · `(cal_date, available)` · hinted hash join | New Year's Eve vs a comparison Tuesday |
+| P2 (supplementary) | Q4 and Q4b | `(cal_date, available)` with a forced date-driven join order (`JOIN_ORDER(c, l, n)`) | single run, New Year's Eve; run separately with `experiments/p2_forced_date_driven.sql`, output in `results/experiments/plans/P2__supplementary_forced_date_driven.txt` |
 | P3 | all available calendar rows `ORDER BY price` | none · `(price)` · `(available, price)` | no LIMIT vs LIMIT 20 |
 | P3S | same, no index | `sort_buffer_size` 32K / 256K / 4M / 64M → `Sort_merge_passes` | external-sort evidence |
 | P4 | Q7 (Venice) and Q7b (citywide) | junction PK + reverse `(amenity_id, listing_id)` vs PK only | `Smoke alarm` (most common), `Pool` and `Private pool`; Venice and citywide |
