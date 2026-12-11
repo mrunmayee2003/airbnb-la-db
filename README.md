@@ -1,6 +1,6 @@
 # Inside Airbnb Los Angeles: DSCI 551 Fall 2026 Course Project
 
-Team: Mrunmayee Khilare; Priya Chakka; Isabella Linarez
+Team: Mrunmayee Khilare · Priya Chakka · Isabella Linarez
 
 A MySQL database built from the Inside Airbnb Los Angeles snapshot (2026-09-14), with a
 reproducible Python load pipeline, a 7-question query workload, four physical-design
@@ -17,20 +17,20 @@ Inside Airbnb CSVs ─▶ 01_download ─▶ 02_clean ─▶ 03_load_mysql ─�
 
 ## Layout
 
-| Path | What it is | Owner |
-|---|---|---|
-| `config.py` | Snapshot URL, folders, MySQL/Mongo credentials (env-var overridable) | all |
-| `pipeline/01_download.py` | Download the 4 files; SHA-256, byte size, raw row counts → `data/raw/manifest.json` | Mrunmayee |
-| `pipeline/02_clean.py` | Currency → DECIMAL, t/f → 0/1, neighbourhood normalization, amenity JSON → `amenity` + `listing_amenity`, drop reviewer names, FK filtering, calendar-price fallback → `data/clean/*.tsv` + `clean_manifest.json` | Mrunmayee |
-| `pipeline/03_load_mysql.py` | Create schema, `LOAD DATA LOCAL INFILE` in FK order, count + orphan validation, table/index sizes → `results/load_log.json` | Mrunmayee |
-| `sql/schema.sql` | 7-table baseline schema (PKs, FKs, UNIQUE, CHECK, reverse junction index) | Mrunmayee |
-| `workload.py` | Q1–Q7 (+Q4b, Q6b, Q7b) and the simulated update; shared by app and experiments | Priya |
-| `experiments/run_experiments.py` | W, P1, P2, P3, P3S, P4, Q3 with the full measurement protocol | Priya (+ Mrunmayee P2, Isabella P4) |
-| `mongo/` | Listing documents built from MySQL; 3 comparison operations + update-consistency demo | Isabella |
-| `app/streamlit_app.py` | 5 pages: explorer, stay finder, rankings, query lab, MongoDB | Isabella |
-| `tools/make_synthetic.py` | Synthetic data in the exact Inside Airbnb format, **for testing only** | – |
-| `results/` | Measured results reported in the final report (see below) | – |
-| `screenshots/` | Screenshots of the Streamlit app | – |
+| Path | What it is |
+|---|---|
+| `config.py` | Snapshot URL, folders, MySQL/Mongo credentials (env-var overridable) |
+| `pipeline/01_download.py` | Download the 4 files; SHA-256, byte size, raw row counts → `data/raw/manifest.json` |
+| `pipeline/02_clean.py` | Currency → DECIMAL, t/f → 0/1, neighbourhood normalization, amenity JSON → `amenity` + `listing_amenity`, drop reviewer names, FK filtering, calendar-price fallback → `data/clean/*.tsv` + `clean_manifest.json` |
+| `pipeline/03_load_mysql.py` | Create schema, `LOAD DATA LOCAL INFILE` in FK order, count + orphan validation, table/index sizes → `results/load_log.json` |
+| `sql/schema.sql` | 7-table baseline schema (PKs, FKs, UNIQUE, CHECK, reverse junction index) |
+| `workload.py` | Q1–Q7 (+Q4b, Q6b, Q7b) and the simulated update; shared by app and experiments |
+| `experiments/run_experiments.py` | W, P1, P2, P3, P3S, P4, Q3 with the full measurement protocol |
+| `mongo/` | Listing documents built from MySQL; 3 comparison operations + update-consistency demo |
+| `app/streamlit_app.py` | 5 pages: explorer, stay finder, rankings, query lab, MongoDB |
+| `tools/make_synthetic.py` | Synthetic data in the exact Inside Airbnb format, **for testing only** |
+| `results/` | Measured results reported in the final report (see below) |
+| `screenshots/` | Screenshots of the Streamlit app |
 
 ## Data
 
