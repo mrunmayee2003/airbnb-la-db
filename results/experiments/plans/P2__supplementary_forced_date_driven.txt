@@ -1,0 +1,26 @@
+P2 supplementary: forced date-driven join (single run, 2026-12-09, MySQL 26.7.0)
+SQL: experiments/p2_forced_date_driven.sql
+Compare with the optimizer's own plans in P2__INDEX_cal_date_available__*_2026_12_31.txt
+(chosen plan with the same index present: 64.4 ms all neighbourhoods, 1.44 ms Venice; median of runs 2-5).
+
+mysql> ALTER TABLE calendar ADD INDEX xp_date_avail (cal_date, available);
+Query OK, 0 rows affected (7.44 sec)
+
+=== Q4: all neighbourhoods, forced JOIN_ORDER(c, l, n) INDEX(c xp_date_avail) ===
+-> Sort: listings_marked_available DESC  (actual time=35..35 rows=263 loops=1)
+    -> Table scan on <temporary>  (actual time=34.9..34.9 rows=263 loops=1)
+        -> Aggregate using temporary table  (actual time=34.9..34.9 rows=263 loops=1)
+            -> Nested loop inner join  (cost=44255 rows=55194) (actual time=0.324..30 rows=28688 loops=1)
+                -> Nested loop inner join  (cost=24937 rows=55194) (actual time=0.318..18.7 rows=28688 loops=1)
+                    -> Covering index lookup on c using xp_date_avail (cal_date = DATE'2026-12-31', available = 1)  (cost=5619 rows=55194) (actual time=0.307..2.69 rows=28688 loops=1)
+                    -> Single-row index lookup on l using PRIMARY (listing_id = c.listing_id)  (cost=0.25 rows=1) (actual time=471e-6..486e-6 rows=1 loops=28688)
+                -> Single-row index lookup on n using PRIMARY (neighbourhood_id = l.neighbourhood_id)  (cost=0.25 rows=1) (actual time=303e-6..319e-6 rows=1 loops=28688)
+
+=== Q4b: Venice, forced JOIN_ORDER(c, l, n) INDEX(c xp_date_avail) ===
+-> Group aggregate: count(0)  (cost=25573 rows=1) (actual time=18.7..18.7 rows=1 loops=1)
+    -> Nested loop inner join  (cost=24937 rows=2760) (actual time=0.302..18.7 rows=882 loops=1)
+        -> Covering index lookup on c using xp_date_avail (cal_date = DATE'2026-12-31', available = 1)  (cost=5619 rows=55194) (actual time=0.297..2.57 rows=28688 loops=1)
+        -> Filter: (l.neighbourhood_id = '238')  (cost=0.25 rows=0.05) (actual time=517e-6..518e-6 rows=0.0307 loops=28688)
+            -> Single-row index lookup on l using PRIMARY (listing_id = c.listing_id)  (cost=0.25 rows=1) (actual time=425e-6..440e-6 rows=1 loops=28688)
+
+mysql> ALTER TABLE calendar DROP INDEX xp_date_avail;   -- restore the baseline
